@@ -6,8 +6,8 @@
 
 喊我吃芭乐的个人主页与内容档案。
 
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.23.0-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![pnpm](https://img.shields.io/badge/pnpm-11.22.0-F69220?logo=pnpm&logoColor=white)](https://pnpm.io/)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.23.4-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![pnpm](https://img.shields.io/badge/pnpm-12.23.0-F69220?logo=pnpm&logoColor=white)](https://pnpm.io/)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
@@ -48,8 +48,8 @@ LXBlog 是基于 [CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly) 长期�
 
 ### 环境要求
 
-- Node.js `>=22.23.0`
-- pnpm `11.22.0`
+- Node.js `>=22.23.4`
+- pnpm `12.23.0`
 
 项目通过 `packageManager` 固定 pnpm 版本，推荐使用 Corepack：
 
@@ -158,7 +158,7 @@ corepack pnpm dev
 - **首页与侧栏**：首页由 `homeConfig`、`profileConfig` 驱动。侧栏默认左侧单栏，非文章页显示个人资料，文章详情仅显示目录，无目录时正文占满。公告、日历、音乐和统计卡片保留配置但关闭；导航音乐入口继续使用唯一播放器。
 - **封面与日期**：封面与条目共置，以相对路径引用并经过构建优化。页面生成时间仅说明构建时间，最近活动使用真实内容日期。
 
-验证命令（Node.js ≥22.23.0，pnpm 11.22.0）：
+验证命令（Node.js ≥22.23.4，pnpm 12.23.0）：
 
 ```sh
 pnpm install --frozen-lockfile

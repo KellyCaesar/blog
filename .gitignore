@@ -1,5 +1,7 @@
 # build output
 dist/
+playwright-report/
+test-results/
 
 # generated vndb covers
 public/vndb-covers/
@@ -66,6 +68,7 @@ admin/backups/
 .codex*
 .claude
 .mimocode
+.workbuddy
 
 src/content/posts/Sample/
 src/content/example/
