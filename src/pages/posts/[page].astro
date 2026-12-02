@@ -27,6 +27,6 @@ const page = await getPostListPageData(currentPage);
 const heading = getPostListHeading(page.currentPage);
 ---
 
-<MainGridLayout heading={heading} title={heading}>
+<MainGridLayout showDefaultHeading={false} heading={heading} title={heading}>
   <PostListSection page={page} />
 </MainGridLayout>

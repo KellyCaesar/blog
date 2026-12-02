@@ -46,10 +46,10 @@ const readCount = bookItems.filter((b) => b.status === 2).length;
 const wishCount = bookItems.filter((b) => b.status === 1).length;
 ---
 
-<MainGridLayout title={i18n(I18nKey.booksTitle)} description={i18n(I18nKey.booksSubtitle)}>
+<MainGridLayout showDefaultHeading={false} title={i18n(I18nKey.booksTitle)} description={i18n(I18nKey.booksSubtitle)}>
 	<LifeNavTabs mode="records" />
 	<div class="books-page-wrapper flex w-full flex-col min-w-0 relative min-h-32">
-		<PageHeader headingTag="h2" title={i18n(I18nKey.booksTitle)} description={i18n(I18nKey.booksSubtitle)} eyebrow="READING" count={bookItems.length} indexTitle>
+		<PageHeader title={i18n(I18nKey.booksTitle)} description={i18n(I18nKey.booksSubtitle)} eyebrow="READING" count={bookItems.length} indexTitle>
 			<span slot="meta">{i18n(I18nKey.bookshelfRead)} <strong>{readCount}</strong></span>
 			<span slot="meta">{i18n(I18nKey.bookshelfReading)} <strong>{readingCount}</strong></span>
 			<span slot="meta">{i18n(I18nKey.bookshelfWantRead)} <strong>{wishCount}</strong></span>

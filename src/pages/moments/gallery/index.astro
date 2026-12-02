@@ -30,10 +30,10 @@ const albums = galleryConfig.albums.map((album) => {
 const allTags = [...new Set(albums.flatMap((a) => a.tags || []))].sort();
 ---
 
-<MainGridLayout title={title} description={description}>
+<MainGridLayout showDefaultHeading={false} title={title} description={description}>
   <LifeNavTabs mode="moments" />
   <div class="page-shell">
-    <PageHeader title={title} description={description} eyebrow="GALLERY" headingTag="h2" count={albums.length} />
+    <PageHeader title={title} description={description} eyebrow="GALLERY" indexTitle count={albums.length} />
 
       <!-- 搜索框 + 标签筛选 -->
       {albums.length > 0 && (

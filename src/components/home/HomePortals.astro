@@ -22,31 +22,28 @@ const { portals } = Astro.props;
 
 {
 	portals.length > 0 && (
-		<section class="ed-section" style="--ed-delay: 220ms">
+		<section id="life-index" class="ed-section" style="--ed-delay: 220ms">
 			<HomeSectionHeading
 				title={i18n(I18nKey.homePortalIndex)}
 				english="INDEX"
 				icon="material-symbols:grid-view-outline"
 				count={portals.length}
 			/>
-			<div class="ed-portals">
+			<div class="ed-portals" style={`--portal-count: ${portals.length}`}>
 				{portals.map((portal) => (
 					<a class="ed-card ed-portal" href={url(portal.href)}>
 						<div class="ed-portal__head">
 							<span class="ed-portal__icon">
-								<Icon name={portal.icon} class="text-[1.05rem]" />
+								<Icon is:inline name={portal.icon} class="text-[1.05rem]" />
 							</span>
 							<span class="ed-portal__arrow" aria-hidden="true">
-								<Icon name="material-symbols:north-east-rounded" />
+								<Icon is:inline name="material-symbols:north-east-rounded" />
 							</span>
 						</div>
 						<h3 class="ed-portal__title">{portal.title}</h3>
 						{portal.description && (
 							<p class="ed-portal__desc">{portal.description}</p>
 						)}
-						<div class="ed-portal__meta">
-							<span class="ed-portal__path">{portal.href}</span>
-						</div>
 					</a>
 				))}
 			</div>
