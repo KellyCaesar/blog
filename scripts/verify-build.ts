@@ -39,6 +39,9 @@ for (const file of required) {
 	if (isPagePathEnabled(outputPathToRoute(file)))
 		await fs.access(path.join(root, file));
 }
+for (const route of ["games", "vndb"]) {
+	assert.equal(await fs.access(path.join(root, route, "index.html")).then(() => true, () => false), false, `Removed route was built: /${route}/`);
+}
 for (const slug of drafts) {
 	for (const file of [`posts/${slug}/index.html`, `og/${slug}.png`]) {
 		assert.equal(

@@ -4,6 +4,7 @@ import {
 	type NavBarSearchConfig,
 	NavBarSearchMethod,
 } from "../types/config";
+import { platformActivityConfig, platformActivityHref } from "./platformActivityConfig";
 import { siteConfig } from "./siteConfig";
 
 // ============================================================================
@@ -60,9 +61,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 相册
 			LinkPresets.Gallery,
 
-			// VNDB
-			LinkPresets.VNDB,
-
 			// 书签导航
 			LinkPresets.Booknav,
 
@@ -71,7 +69,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
-	// 记录入口 - 书架、影视和音乐、游戏、更新日志、规划、足迹
+	// 记录入口 - 书架、影视和音乐、平台动态、更新日志、规划、足迹
 	const recordChildren: NavBarLink[] = [];
 	if (siteConfig.pages.books) {
 		recordChildren.push(LinkPresets.Books);
@@ -79,8 +77,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	if (siteConfig.pages.moviesGames) {
 		recordChildren.push(LinkPresets.MoviesGames);
 	}
-	if (siteConfig.pages.games) {
-		recordChildren.push(LinkPresets.Games);
+	if (platformActivityConfig.enabled) {
+		recordChildren.push({
+			name: "平台动态",
+			url: platformActivityHref,
+			icon: "material-symbols:hub-outline",
+		});
 	}
 	if (siteConfig.pages.musicPage) {
 		recordChildren.push(LinkPresets.MusicPage);
@@ -117,7 +119,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		children: [
 			{
 				name: "GitHub",
-				url: "https://github.com/Dani3lWang",
+				url: "https://github.com/KellyCaesar",
 				external: true,
 				icon: "fa7-brands:github",
 			},
@@ -265,11 +267,6 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		url: "/TV-albums/",
 		icon: "material-symbols:movie",
 	},
-	Games: {
-		name: "游戏",
-		url: "/games/",
-		icon: "material-symbols:sports-esports",
-	},
 	MusicPage: {
 		name: "音乐",
 		url: "/music/",
@@ -279,12 +276,6 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		name: "更新日志",
 		url: "/changelog/",
 		icon: "material-symbols:update",
-	},
-	VNDB: {
-		name: "VNDB",
-		url: "/vndb/",
-		icon: "material-symbols:movie",
-		pageKey: "vndb",
 	},
 };
 

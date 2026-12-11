@@ -15,7 +15,6 @@ export type HomePortalKey =
 	| "gallery"
 	| "books"
 	| "moviesGames"
-	| "games"
 	| "booknav"
 	| "guestbook"
 	| "dynamic"

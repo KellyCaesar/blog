@@ -15,7 +15,6 @@ const selectOptions = {
     ["real", "影视"],
   ],
   categoryMusic: [["music", "音乐"]],
-  categoryGame: [["game", "游戏"]],
   subcategory: [
     ["movie", "电影"],
     ["tv", "电视剧"],
@@ -112,13 +111,6 @@ const fieldSets = {
     ...musicFields,
     ["content", "补充说明", "markdown"],
   ],
-  games: [
-    ["filename", "文件名(不含扩展名)", "text"],
-    ["category", "大类", "categoryGame"],
-    ["status", "状态", "status"],
-    ...bangumiCommon,
-    ["content", "补充说明", "markdown"],
-  ],
   moments: [
     ["filename", "文件名(不含扩展名)", "text"],
     ["published", "发布时间(YYYY-MM-DD)", "text"],
@@ -199,7 +191,7 @@ function metaOf(item) {
   if (state.tab === "posts") {
     return [item.published, item.category, (item.tags || []).join(", ")].filter(Boolean).join(" · ");
   }
-  if (state.tab === "books" || state.tab === "music" || state.tab === "games") {
+  if (state.tab === "books" || state.tab === "music") {
     return [statusLabel(item), item.score ? `${item.score}分` : "", item.published, item.artist].filter(Boolean).join(" · ");
   }
   if (state.tab === "movies") {
@@ -229,7 +221,6 @@ function renderTabs() {
   document.querySelector("#bookCount").textContent = state.data?.books.length || 0;
   document.querySelector("#movieCount").textContent = state.data?.movies.length || 0;
   document.querySelector("#musicCount").textContent = state.data?.music.length || 0;
-  document.querySelector("#gameCount").textContent = state.data?.games.length || 0;
   document.querySelector("#momentCount").textContent = state.data?.moments.length || 0;
   document.querySelector("#changelogCount").textContent = state.data?.changelog.length || 0;
 }
@@ -681,7 +672,7 @@ async function loadContent() {
   clearDirty();
   render();
   const c = body.counts;
-  setStatus(`已读取：${body.root}\n文章 ${c.posts} 篇，书籍 ${c.books}，影视 ${c.movies}，音乐 ${c.music}，游戏 ${c.games}\n动态 ${c.moments}，更新日志 ${c.changelog}`);
+  setStatus(`已读取：${body.root}\n文章 ${c.posts} 篇，书籍 ${c.books}，影视 ${c.movies}，音乐 ${c.music}\n动态 ${c.moments}，更新日志 ${c.changelog}`);
 }
 
 async function saveContent() {
@@ -696,7 +687,6 @@ async function saveContent() {
       books: state.data.books,
       movies: state.data.movies,
       music: state.data.music,
-      games: state.data.games,
       moments: state.data.moments,
       changelog: state.data.changelog,
     }),
@@ -743,8 +733,6 @@ function addItem() {
     item = { ...bangumiBase, filename: "new-movie", category: "anime", subcategory: "movie" };
   } else if (state.tab === "music") {
     item = { ...bangumiBase, filename: "new-music", category: "music" };
-  } else if (state.tab === "games") {
-    item = { ...bangumiBase, filename: "new-game", category: "game" };
   } else if (state.tab === "moments") {
     item = { id: "", filename: "new-moment", published: today, pinned: false, location: "", content: "" };
   } else {

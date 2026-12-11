@@ -1,0 +1,40 @@
+export type PlatformActivityItem = {
+	title: string;
+	detail?: string;
+	href?: string;
+};
+
+type CuratedActivity = {
+	profileUrl: string;
+	items: PlatformActivityItem[];
+};
+
+export type PlatformActivitySnapshot = {
+	profileUrl: string;
+	updatedAt: string;
+	metrics: { label: string; value: string }[];
+	items: PlatformActivityItem[];
+};
+
+export type PlatformActivityCache = Partial<
+	Record<"github" | "steam", PlatformActivitySnapshot & { account: string }>
+>;
+
+export const platformActivityHref = "/#platform-activity";
+
+export const platformActivityConfig: {
+	enabled: boolean;
+	github: { username: string };
+	steam: { id: string };
+	waken: { profileUrl: string };
+	netease: CuratedActivity;
+} = {
+	enabled: true,
+	// 留空时沿用 profileConfig 中的 GitHub 主页。
+	github: { username: "" },
+	// 也可通过 STEAM_ID 提供，Web API Key 只从 STEAM_API_KEY 读取。
+	steam: { id: "" },
+	waken: { profileUrl: "https://waken.kinley7.cn/" },
+	// 未配置收藏条目时，展示当前站内本地歌单。
+	netease: { profileUrl: "", items: [] },
+};

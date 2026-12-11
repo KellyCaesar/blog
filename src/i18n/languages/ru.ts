@@ -150,9 +150,6 @@ export const ru: Translation = {
 	[Key.bangumiFilterWish]: "Хочу",
 	[Key.bangumiFilterOnHold]: "Отложено",
 	[Key.bangumiFilterDropped]: "Брошено",
-	[Key.bangumiFilterGamePlayed]: "Пройдено",
-	[Key.bangumiFilterGamePlaying]: "Играю",
-	[Key.bangumiFilterGameWish]: "Хочу сыграть",
 	[Key.bangumiFilterBookRead]: "Прочитано",
 	[Key.bangumiFilterBookReading]: "Читаю",
 	[Key.bangumiFilterBookWish]: "Хочу прочитать",
@@ -164,9 +161,6 @@ export const ru: Translation = {
 	[Key.bangumiStatusWatching]: "Смотрю",
 	[Key.bangumiStatusOnHold]: "Отложено",
 	[Key.bangumiStatusDropped]: "Брошено",
-	[Key.bangumiStatusGameWish]: "Хочу сыграть",
-	[Key.bangumiStatusGamePlayed]: "Пройдено",
-	[Key.bangumiStatusGamePlaying]: "Играю",
 	[Key.bangumiStatusBookWish]: "Хочу прочитать",
 	[Key.bangumiStatusBookRead]: "Прочитано",
 	[Key.bangumiStatusBookReading]: "Читаю",
@@ -196,45 +190,12 @@ export const ru: Translation = {
 	[Key.bangumiCategoryBook]: "Книга",
 	[Key.bangumiCategoryAnime]: "Аниме",
 	[Key.bangumiCategoryMusic]: "Музыка",
-	[Key.bangumiCategoryGame]: "Игра",
 	[Key.bangumiCategoryReal]: "Реальный",
 
 	// Обновление данных Бангуми
 	[Key.bangumiLastUpdated]: "Дата обновления данных",
 	[Key.bangumiUpdatedAt]: "Время сборки",
 	[Key.bangumiDataStatic]: "Статические данные",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "Мой список визуальных новелл VNDB",
-	[Key.vndbFilterAll]: "Все",
-	[Key.vndbFilterVoted]: "Оценено",
-	[Key.vndbFilterUnvoted]: "Без оценки",
-	[Key.vndbFilterNotes]: "С заметками",
-	[Key.vndbStatusWishlist]: "Хочу сыграть",
-	[Key.vndbStatusPlaying]: "Играю",
-	[Key.vndbStatusFinished]: "Пройдено",
-	[Key.vndbStatusStalled]: "Отложено",
-	[Key.vndbStatusDropped]: "Брошено",
-	[Key.vndbStatusUnknown]: "Неизвестно",
-	[Key.vndbNoData]: "Нет данных",
-	[Key.vndbNoDataDescription]: "В этой категории нет элементов",
-	[Key.vndbEmpty]: "Нет данных",
-	[Key.vndbEmptyReason]:
-		"Возможные причины: ID пользователя не существует, список закрыт, проблемы с сетью или ограничение API",
-	[Key.vndbFetchError]: "Ошибка загрузки данных VNDB",
-	[Key.vndbFetchErrorDesc]:
-		"Не удалось загрузить данные из VNDB API при сборке. Эта страница временно недоступна.",
-	[Key.vndbNotConfigured]: "ID пользователя VNDB не настроен",
-	[Key.vndbNotConfiguredDesc]:
-		"Укажите ID пользователя VNDB в src/config/siteConfig.ts",
-	[Key.vndbLastUpdated]: "Дата обновления данных",
-	[Key.vndbVotes]: "голосов",
-	[Key.vndbLengthVeryShort]: "Очень короткая",
-	[Key.vndbLengthShort]: "Короткая",
-	[Key.vndbLengthMedium]: "Средняя",
-	[Key.vndbLengthLong]: "Длинная",
-	[Key.vndbLengthVeryLong]: "Очень длинная",
 
 	// Отслеживание аниме - Bilibili
 
@@ -278,23 +239,12 @@ export const ru: Translation = {
 	[Key.moviesGamesTabTV]: "Сериалы",
 	[Key.moviesGamesTabAnime]: "Аниме",
 	[Key.moviesGamesTabDocumentary]: "Документальные",
-	[Key.moviesGamesTabGame]: "Игры",
 	[Key.moviesGamesTabMusic]: "Музыка",
 	[Key.moviesGamesNoData]: "Пока нет контента",
 	[Key.moviesGamesDoubanRating]: "Рейтинг Douban",
 	[Key.moviesGamesTracklist]: "Список треков",
 
 	// Страница игр (библиотека по платформам)
-	[Key.games]: "Игры",
-	[Key.gamesTitle]: "Моя игровая библиотека",
-	[Key.gamesSubtitle]:
-		"Игры, в которые я играл на разных платформах: время и прогресс достижений.",
-	[Key.gamesTabAll]: "Все",
-	[Key.gamesPlaytime]: "Время в игре",
-	[Key.gamesLastPlayed]: "Последняя игра",
-	[Key.gamesAchievements]: "Достижения",
-	[Key.gamesNoData]: "Нет данных об играх",
-	[Key.gamesStoreLink]: "Магазин",
 
 	// Музыка
 	[Key.musicPage]: "Музыка",

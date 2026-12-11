@@ -59,12 +59,6 @@ const KEY_PAGES: KeyPage[] = [
 		pageKey: "moviesGames",
 	},
 	{
-		labelKey: I18nKey.games,
-		path: "/games/",
-		descKey: I18nKey.gamesSubtitle,
-		pageKey: "games",
-	},
-	{
 		labelKey: I18nKey.changelog,
 		path: "/changelog/",
 		descKey: I18nKey.changelogSubtitle,
@@ -93,12 +87,6 @@ const KEY_PAGES: KeyPage[] = [
 		path: "/bangumi/",
 		descKey: I18nKey.bangumiSubtitle,
 		pageKey: "bangumi",
-	},
-	{
-		labelKey: I18nKey.vndb,
-		path: "/vndb/",
-		descKey: I18nKey.vndbSubtitle,
-		pageKey: "vndb",
 	},
 	{
 		labelKey: I18nKey.sponsor,

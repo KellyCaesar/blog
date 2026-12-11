@@ -27,8 +27,6 @@ const pages = resolvePageToggles({
 	booknav: true,
 	// 番组计划页面开关
 	bangumi: false,
-	// VNDB页面开关
-	vndb: false,
 
 	// ── 记录 (Records) ──────────────────────────────────
 
@@ -38,8 +36,6 @@ const pages = resolvePageToggles({
 	books: false,
 	// 影视和音乐页面开关
 	moviesGames: true,
-	// 游戏页面开关（平台游戏库：Steam/Switch/Xbox/Epic/PlayStation）
-	games: false,
 	// 音乐页面开关
 	musicPage: false,
 	// 更新日志页面开关
@@ -296,33 +292,9 @@ export const siteConfig: SiteConfig = {
 		// 详情页地址
 		subjectBaseUrl: "https://api.bangumi.pro/subject/",
 		// 条目类型排序，数组中的类型将按顺序优先展示
-		// 可选值: "anime" | "book" | "music" | "game" | "real" (暂不支持"real"类型)
+		// 可选值: "anime" | "book" | "music" | "real" (暂不支持"real"类型)
 		// 未列出的类型将按默认顺序排在后面
-		categoryOrder: ["anime", "book", "music", "game"],
-		// 控制各分类的启用状态（true/false），未指定的分类默认启用
-		// categories: {
-		// 	game: false, // 禁用游戏分类显示
-		// },
-		// NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
-		nsfw: "hide",
-	},
-
-	// ── VNDB配置 ──────────────────────────────────
-	vndb: {
-		// VNDB 用户 ID
-		userId: "u358128",
-		// 数据模式：static=构建时获取，dynamic=客户端实时获取
-		// static 模式在构建时获取数据并静态渲染，部署后数据不更新
-		// dynamic 模式在浏览器中实时请求 API，始终显示最新数据
-		mode: "static",
-		// 构建时下载并压缩封面到 public/vndb-covers，图片由本站服务器提供
-		downloadCovers: false,
-		// VNDB API 地址
-		apiUrl: "https://api.vndb.org/kana",
-		// 条目详情页地址，末尾需要带 /
-		vnBaseUrl: "https://vndb.org/",
-		// 私密列表访问令牌，仅 static 模式下使用；不要把真实令牌提交到公开仓库！
-		apiToken: "",
+		categoryOrder: ["anime", "book", "music"],
 		// NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
 		nsfw: "hide",
 	},
@@ -343,7 +315,7 @@ export const siteConfig: SiteConfig = {
 		// 为特定域名的图片添加 referrerpolicy="no-referrer" 属性
 		// 支持通配符 *，例如：["*.example.com"]
 		// 可解决指定域名图片加载时的 403 问题（如防盗链图片）
-		noReferrerDomains: ["*.vndb.org"],
+		noReferrerDomains: [],
 	},
 
 	// ── 订阅 (RSS / Atom) 配置 ──────────────────────────────────

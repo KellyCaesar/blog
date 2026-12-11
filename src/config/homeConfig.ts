@@ -66,12 +66,6 @@ export const homeConfig: HomeConfig = {
 			href: "/TV-albums/",
 		},
 		{
-			label: "最近在玩",
-			value: "",
-			icon: "material-symbols:sports-esports-outline",
-			href: "/games/",
-		},
-		{
 			label: "最近在听",
 			value: "",
 			icon: "material-symbols:headphones-outline",
@@ -95,7 +89,6 @@ export const homeConfig: HomeConfig = {
 		"gallery",
 		"books",
 		"moviesGames",
-		"games",
 		"booknav",
 		"guestbook",
 	],
@@ -105,7 +98,6 @@ export const homeConfig: HomeConfig = {
 		gallery: { title: "相册", description: "我看见的" },
 		books: { title: "书架", description: "我读过的" },
 		moviesGames: { title: "影视和音乐", description: "我喜欢的" },
-		games: { title: "游戏", description: "我玩过的" },
 		booknav: { title: "书签导航", description: "我收藏的" },
 		guestbook: { title: "留言板", description: "写给我的" },
 	},

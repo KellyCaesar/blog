@@ -22,11 +22,9 @@ export const PAGE_RULES: PageRule[] = [
 	{ key: "gallery", paths: ["/moments/gallery/", "/gallery/"], children: true },
 	{ key: "booknav", paths: ["/booknav/"] },
 	{ key: "bangumi", paths: ["/bangumi/"] },
-	{ key: "vndb", paths: ["/vndb/"] },
 	{ key: "moments", paths: ["/moments/", "/life/"] },
 	{ key: "books", paths: ["/books/"], children: true },
 	{ key: "moviesGames", paths: ["/TV-albums/", "/movies-games/"] },
-	{ key: "games", paths: ["/games/"] },
 	{ key: "musicPage", paths: ["/music/"] },
 	{ key: "changelog", paths: ["/changelog/"] },
 	{

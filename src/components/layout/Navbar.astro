@@ -403,6 +403,7 @@ function initSegmentedNavbar() {
         try {
             const target = new URL(href, window.location.origin);
             if (target.origin !== window.location.origin) return false;
+            if (target.hash) return target.pathname === window.location.pathname && target.hash === window.location.hash;
             const currentPath = normalizePath(window.location.pathname);
             const targetPath = normalizePath(target.pathname);
             return targetPath === "/"
@@ -513,6 +514,7 @@ function initSegmentedNavbar() {
         moveHighlight(nav?.querySelector<HTMLElement>(".nav-item-active") ?? null);
     }, { passive: true, signal });
     desktopQuery.addEventListener("change", updateCompactState, { signal });
+    window.addEventListener("hashchange", detectActiveItem, { signal });
     document.addEventListener("astro:page-load", () => {
         syncNavbarSearchVisibility(window.location.pathname);
         detectActiveItem();

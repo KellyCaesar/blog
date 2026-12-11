@@ -438,6 +438,7 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
     // 当前页高亮 + 含当前页的父级自动展开（Swup 切页后重扫）
     document.addEventListener("astro:page-load", markActiveNav);
     document.addEventListener("swup:contentReplaced", markActiveNav);
+    window.addEventListener("hashchange", markActiveNav);
 
     // 遮罩点击 / 关闭按钮：文档级委托监听，跨 Swup 替换也有效
     document.addEventListener("click", (e) => {
@@ -464,7 +465,8 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
             let active = false;
             if (href) {
                 try {
-                    active = new URL(href, location.href).pathname === path;
+                    const target = new URL(href, location.href);
+                    active = target.pathname === path && (!target.hash || target.hash === location.hash);
                 } catch {
                     active = false;
                 }

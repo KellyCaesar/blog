@@ -30,7 +30,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "GitHub",
 			icon: "fa7-brands:github",
-			url: "https://github.com/Dani3lWang",
+			url: "https://github.com/KellyCaesar",
 			showName: false,
 		},
 		{

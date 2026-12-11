@@ -1,0 +1,42 @@
+{
+	"github": {
+		"account": "KellyCaesar",
+		"profileUrl": "https://github.com/KellyCaesar",
+		"updatedAt": "2026-12-11T11:39:51.065Z",
+		"metrics": [
+			{
+				"label": "公开仓库",
+				"value": "4"
+			},
+			{
+				"label": "关注者",
+				"value": "0"
+			},
+			{
+				"label": "近 30 条公开事件中的推送",
+				"value": "10"
+			},
+			{
+				"label": "近期仓库常用语言",
+				"value": "Python"
+			}
+		],
+		"items": [
+			{
+				"title": "KellyCaesar/Evo",
+				"detail": "2026-12-10",
+				"href": "https://github.com/KellyCaesar/Evo"
+			},
+			{
+				"title": "Evo-Apex/Evo",
+				"detail": "2026-12-08",
+				"href": "https://github.com/Evo-Apex/Evo"
+			},
+			{
+				"title": "KellyCaesar/blog",
+				"detail": "2026-11-27",
+				"href": "https://github.com/KellyCaesar/blog"
+			}
+		]
+	}
+}

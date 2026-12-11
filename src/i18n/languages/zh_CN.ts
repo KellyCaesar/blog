@@ -147,9 +147,6 @@ export const zh_CN: Translation = {
 	[Key.bangumiFilterWish]: "想看",
 	[Key.bangumiFilterOnHold]: "搁置",
 	[Key.bangumiFilterDropped]: "抛弃",
-	[Key.bangumiFilterGamePlayed]: "玩过",
-	[Key.bangumiFilterGamePlaying]: "在玩",
-	[Key.bangumiFilterGameWish]: "想玩",
 	[Key.bangumiFilterBookRead]: "读过",
 	[Key.bangumiFilterBookReading]: "在读",
 	[Key.bangumiFilterBookWish]: "想读",
@@ -161,9 +158,6 @@ export const zh_CN: Translation = {
 	[Key.bangumiStatusWatching]: "在看",
 	[Key.bangumiStatusOnHold]: "搁置",
 	[Key.bangumiStatusDropped]: "抛弃",
-	[Key.bangumiStatusGameWish]: "想玩",
-	[Key.bangumiStatusGamePlayed]: "玩过",
-	[Key.bangumiStatusGamePlaying]: "在玩",
 	[Key.bangumiStatusBookWish]: "想读",
 	[Key.bangumiStatusBookRead]: "读过",
 	[Key.bangumiStatusBookReading]: "在读",
@@ -191,45 +185,12 @@ export const zh_CN: Translation = {
 	[Key.bangumiCategoryBook]: "书籍",
 	[Key.bangumiCategoryAnime]: "动画",
 	[Key.bangumiCategoryMusic]: "音乐",
-	[Key.bangumiCategoryGame]: "游戏",
 	[Key.bangumiCategoryReal]: "三次元",
 
 	// 番组数据更新
 	[Key.bangumiLastUpdated]: "数据更新日期",
 	[Key.bangumiUpdatedAt]: "构建时间",
 	[Key.bangumiDataStatic]: "静态数据",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "我的 VNDB 视觉小说列表",
-	[Key.vndbFilterAll]: "全部",
-	[Key.vndbFilterVoted]: "已评分",
-	[Key.vndbFilterUnvoted]: "未评分",
-	[Key.vndbFilterNotes]: "有笔记",
-	[Key.vndbStatusWishlist]: "想玩",
-	[Key.vndbStatusPlaying]: "在玩",
-	[Key.vndbStatusFinished]: "已玩",
-	[Key.vndbStatusStalled]: "搁置",
-	[Key.vndbStatusDropped]: "抛弃",
-	[Key.vndbStatusUnknown]: "未知",
-	[Key.vndbNoData]: "暂无数据",
-	[Key.vndbNoDataDescription]: "该分类下还没有任何条目",
-	[Key.vndbEmpty]: "暂无数据",
-	[Key.vndbEmptyReason]:
-		"可能的原因：用户 ID 不存在、列表为私密、网络连接问题或 API 限制",
-	[Key.vndbFetchError]: "VNDB 数据拉取失败",
-	[Key.vndbFetchErrorDesc]:
-		"构建时从 VNDB API 获取数据失败，该页面内容暂不可用。",
-	[Key.vndbNotConfigured]: "未配置 VNDB 用户ID",
-	[Key.vndbNotConfiguredDesc]:
-		"请在 src/config/siteConfig.ts 中配置你的 VNDB 用户ID",
-	[Key.vndbLastUpdated]: "数据更新日期",
-	[Key.vndbVotes]: "票",
-	[Key.vndbLengthVeryShort]: "极短",
-	[Key.vndbLengthShort]: "短",
-	[Key.vndbLengthMedium]: "中等",
-	[Key.vndbLengthLong]: "长",
-	[Key.vndbLengthVeryLong]: "极长",
 
 	// 动态
 	[Key.moments]: "动态",
@@ -266,22 +227,10 @@ export const zh_CN: Translation = {
 	[Key.moviesGamesTabTV]: "电视剧",
 	[Key.moviesGamesTabAnime]: "动漫",
 	[Key.moviesGamesTabDocumentary]: "纪录片",
-	[Key.moviesGamesTabGame]: "游戏",
 	[Key.moviesGamesTabMusic]: "音乐",
 	[Key.moviesGamesNoData]: "暂无内容",
 	[Key.moviesGamesDoubanRating]: "豆瓣评分",
 	[Key.moviesGamesTracklist]: "曲目列表",
-
-	// 游戏页面（平台游戏库）
-	[Key.games]: "游戏",
-	[Key.gamesTitle]: "我的游戏库",
-	[Key.gamesSubtitle]: "记录各平台玩过的游戏，包含游玩时长与成就进度。",
-	[Key.gamesTabAll]: "全部",
-	[Key.gamesPlaytime]: "游玩时长",
-	[Key.gamesLastPlayed]: "最近游玩",
-	[Key.gamesAchievements]: "成就",
-	[Key.gamesNoData]: "暂无游戏数据",
-	[Key.gamesStoreLink]: "商店链接",
 
 	// 音乐页面
 	[Key.musicPage]: "音乐",

@@ -23,13 +23,13 @@ LXBlog 是基于 [CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly) 长期�
 
 ## 当前形态
 
-- **杂志式主页**：`/` 以刊头、本期主稿、此刻、最近动态、生活索引和数据页脚组织内容。
+- **杂志式主页**：`/` 以刊头、本期主稿、此刻、最近动态、平台动态、生活索引和数据页脚组织内容。
 - **独立文章列表**：完整文章位于 `/posts/`，支持列表／图文视图切换、分页、分类、标签、归档、系列和上一篇／下一篇导航。
-- **生活内容归档**：按配置启用动态、相册、书架、影视与音乐、游戏、书签导航、留言板和更新日志。
+- **生活内容归档**：按配置启用动态、相册、书架、影视与音乐、书签导航、留言板和更新日志。
 - **顶部导航**：保留分段导航与滚动收缩；搜索入口仅在文章、归档、分类、标签、系列、搜索、书架、影视音乐与音乐页显示，切页时清理搜索面板。
 - **阅读体验**：支持亮暗主题、响应式布局、全文搜索、目录、沉浸阅读、代码高亮和 Swup 页面过渡。
 - **内容输出**：提供 RSS、Atom、sitemap 和 `llms.txt`。
-- **数据集成**：包含豆瓣评分缓存、Steam 游戏数据同步、GitHub 卡片、图片 LQIP、字体子集化和 Pagefind 索引。
+- **数据集成**：包含豆瓣评分缓存、GitHub 与 Steam 平台动态快照、GitHub 卡片、图片 LQIP、字体子集化和 Pagefind 索引。
 - **Markdown 扩展**：支持 GFM、提醒块、Mermaid、PlantUML、增强代码块与 GitHub 仓库卡片。
 
 部分页面虽然保留实现，但会在没有真实内容时关闭。页面是否公开以 `src/config/siteConfig.ts` 中的 `siteConfig.pages` 为准。
@@ -54,7 +54,7 @@ LXBlog 是基于 [CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly) 长期�
 项目通过 `packageManager` 固定 pnpm 版本，推荐使用 Corepack：
 
 ```bash
-git clone https://github.com/Dani3lWang/lxblog.git
+git clone https://github.com/KellyCaesar/lxblog.git
 cd lxblog
 
 corepack enable
@@ -76,7 +76,7 @@ corepack pnpm dev
 | `pnpm new-post <文件名>` | 创建文章草稿 |
 | `pnpm new-d <内容>` | 创建一条动态 |
 | `pnpm douban-ratings` | 增量同步豆瓣评分 |
-| `pnpm sync-games` | 同步已配置的游戏平台数据 |
+| `pnpm sync-platform-activity` | 更新 GitHub 和已配置的 Steam 平台动态 |
 | `pnpm github-cards` | 更新 GitHub 卡片缓存 |
 | `pnpm admin` | 启动本地内容管理工具 |
 
@@ -96,7 +96,7 @@ corepack pnpm dev
 | `sidebarConfig.ts` | 侧栏结构 |
 | `musicConfig.ts` | 全局音乐播放器 |
 | `dynamicConfig.ts` | 动态页与 Memos 数据源 |
-| `gamesConfig.ts` | 游戏页展示和 Steam 同步 |
+| `platformActivityConfig.ts` | 首页平台动态开关、账号和精选条目 |
 | `commentConfig.ts` | 评论系统 |
 
 配置项是项目的公共接口。新增或调整配置时，应同步维护 `src/types/` 中的类型和 `src/config/index.ts` 的导出。
@@ -109,7 +109,6 @@ corepack pnpm dev
 | `src/content/dynamic/` | 短动态（首次运行 `pnpm new-d` 时自动创建） |
 | `src/content/life/` | 书架、相册等生活记录 |
 | `src/content/bangumi/` | 影视、动画和音乐条目 |
-| `src/content/games/` | 游戏平台数据 |
 | `src/content/changelog/` | 站点更新日志 |
 
 文章与内容条目使用 Markdown／MDX，并由 `src/content.config.ts` 中的集合 schema 校验。封面图片优先与内容文件放在一起并使用相对路径。
@@ -124,6 +123,14 @@ corepack pnpm dev
 
 同步 Firefly 时先更新 `master`，再把需要的改动整合到本地分支。个人内容、站点配置和专属设计只保留在本仓库中，不写入上游。
 
+### 平台动态
+
+首页平台动态位于 `/#platform-activity`。GitHub 默认沿用个人资料的主页账号。Steam 通过 `STEAM_ID` 和 `STEAM_API_KEY` 在构建时读取近期公开活动，密钥由环境提供。构建写入 `src/constants/platform-activity.json`，同步失败时保留同一账号的上次成功数据。
+
+Waken-wa 卡片显示公开的在线或离线状态。卡片在视口内时立即查询，此后每 30 秒刷新。通过 `src/config/platformActivityConfig.ts` 的 `waken.profileUrl` 指定 Waken-wa 站点。博客的 `/api/waken-status` 调用该站点的 `/api/status`，仅返回 `isOnline`，查询失败时显示「暂时无法读取状态」。
+
+网易云可在 `src/config/platformActivityConfig.ts` 填写个人主页及愿意公开的精选条目，每条包含 `title`，可选 `detail`、`href`。未设置精选时展示站内本地歌单。
+
 ## 部署
 
 生产环境通过 Cloudflare 的 Git 集成从 `kelly` 分支构建。通用部署参数如下：
@@ -135,6 +142,8 @@ corepack pnpm dev
 ```
 
 完整构建会访问外部数据源。部署环境中需要使用的令牌应通过平台环境变量提供，不要写入源码或提交历史。
+
+Waken-wa 的在线状态需要 Cloudflare 提供 `/api/waken-status`。Cloudflare Pages 的 Git 构建会编译仓库根目录下的 `functions/`，Cloudflare Workers 则通过 `wrangler.jsonc` 部署 `worker.ts` 和 `dist`。仅托管静态 `dist` 时，卡片显示查询失败并提供 Waken-wa 主页入口。
 
 ## 贡献范围
 

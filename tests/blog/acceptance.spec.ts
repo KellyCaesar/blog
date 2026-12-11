@@ -29,7 +29,6 @@ test("公开内容入口与关闭路由", async ({ page, request }) => {
 	}
 	for (const route of [
 		"/books/",
-		"/games/",
 		"/dynamic/",
 		"/moments/",
 		"/moments/guestbook/",
@@ -480,4 +479,50 @@ test("首页与导航播放器共享状态", async ({ page }) => {
 			page.locator("audio").evaluate((audio: HTMLAudioElement) => audio.paused),
 		)
 		.toBe(true);
+});
+
+test("平台动态切换和旧游戏路由移除", async ({ page, request }) => {
+	let isOnline: boolean | undefined = true;
+	await page.route("**/api/waken-status", async (route) => {
+		if (isOnline === undefined) {
+			await route.fulfill({ status: 503 });
+			return;
+		}
+		await route.fulfill({ json: { isOnline } });
+	});
+	await page.clock.install();
+	await ready(page);
+	const activity = page.locator("#platform-activity");
+	const waken = activity.locator('[data-platform="waken"]');
+	const status = waken.getByRole("status");
+	await expect(activity.locator('[data-platform="bilibili"]')).toHaveCount(0);
+	await expect(activity.locator("[data-platform]:visible")).toHaveCount(4);
+	await expect(
+		page.locator('#navbar a[href="/#platform-activity"]'),
+	).toHaveCount(1);
+	await activity.getByRole("button", { name: "逐张查看" }).click();
+	await expect(activity.locator("[data-platform]:visible")).toHaveCount(1);
+	await activity.getByRole("button", { name: "Waken-wa", exact: true }).click();
+	await waken.scrollIntoViewIfNeeded();
+	await expect(
+		waken.getByRole("link", { name: "访问 Waken-wa 主页" }),
+	).toHaveAttribute("href", "https://waken.kinley7.cn/");
+	await expect(status).toHaveText("在线");
+	await expect(waken.locator("time")).toBeVisible();
+	isOnline = false;
+	await page.clock.fastForward(30_000);
+	await expect(status).toHaveText("离线");
+	isOnline = undefined;
+	await page.clock.fastForward(30_000);
+	await expect(status).toHaveText("暂时无法读取状态");
+	isOnline = true;
+	await page.clock.fastForward(30_000);
+	await expect(status).toHaveText("在线");
+	await activity.getByRole("button", { name: "GitHub", exact: true }).click();
+	await expect(activity.locator('[data-platform="github"]')).toBeVisible();
+	await activity.getByRole("button", { name: "概览" }).click();
+	await expect(activity.locator("[data-platform]:visible")).toHaveCount(4);
+	for (const route of ["/games/", "/vndb/"]) {
+		expect((await request.get(route)).status(), route).toBe(404);
+	}
 });

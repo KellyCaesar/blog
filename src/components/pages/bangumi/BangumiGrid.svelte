@@ -74,7 +74,6 @@ const categoryMap: Record<string, { name: string; subjectType: number }> = {
 	book: { name: i18n(I18nKey.bangumiCategoryBook), subjectType: 1 },
 	anime: { name: i18n(I18nKey.bangumiCategoryAnime), subjectType: 2 },
 	music: { name: i18n(I18nKey.bangumiCategoryMusic), subjectType: 3 },
-	game: { name: i18n(I18nKey.bangumiCategoryGame), subjectType: 4 },
 	real: { name: i18n(I18nKey.bangumiCategoryReal), subjectType: 6 },
 };
 

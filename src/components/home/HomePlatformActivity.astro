@@ -1,0 +1,173 @@
+---
+import { Icon } from "astro-icon/components";
+import HomeSectionHeading from "@/components/home/HomeSectionHeading.astro";
+import HomeWakenStatus from "@/components/home/HomeWakenStatus.astro";
+import { formatDateToYYYYMMDD } from "@/utils/date-utils";
+import type { PlatformActivityCard } from "@/utils/platform-activity";
+
+interface Props {
+	cards: PlatformActivityCard[];
+}
+
+const { cards } = Astro.props;
+---
+
+{cards.length > 0 && (
+	<section id="platform-activity" class="ed-section" aria-label="平台动态">
+		<HomeSectionHeading title="平台动态" english="PLATFORM ACTIVITY" icon="material-symbols:hub-outline" />
+		<guava-platform-activity>
+			<div class="platform-bar" data-controls hidden>
+				<div class="platform-switch" role="group" aria-label="查看方式">
+					<button type="button" data-mode="overview" aria-pressed="true">概览</button>
+					<button type="button" data-mode="showcase" aria-pressed="false">逐张查看</button>
+				</div>
+				<div class="platform-selector" role="group" aria-label="选择平台" data-selector hidden>
+					{cards.map((card, index) => (
+						<button type="button" data-select={card.id} aria-controls={`platform-card-${card.id}`} aria-pressed={index === 0}>
+							{card.name}
+						</button>
+					))}
+				</div>
+			</div>
+			<div class="platform-grid">
+				{cards.map((card) => (
+					<article id={`platform-card-${card.id}`} class="platform-card" data-platform={card.id} aria-labelledby={`platform-title-${card.id}`}>
+						<header class="platform-card__header">
+							<span class="platform-mark" aria-hidden="true"><Icon is:inline name={card.icon} /></span>
+							<div>
+								<h3 id={`platform-title-${card.id}`}>{card.name}</h3>
+								<p>{card.caption}</p>
+							</div>
+							{card.profileUrl && (
+								<a class="platform-out" href={card.profileUrl} aria-label={`访问 ${card.name} 主页`}>
+									<Icon is:inline name="material-symbols:arrow-outward-rounded" aria-hidden="true" />
+								</a>
+							)}
+						</header>
+						{card.metrics.length > 0 && (
+							<dl class="platform-metrics">
+								{card.metrics.slice(0, 2).map((metric) => (
+										<div><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
+								))}
+							</dl>
+						)}
+						{card.id === "waken" ? (
+							<HomeWakenStatus />
+						) : card.items.length > 0 ? (
+							<ul class="platform-items">
+								{card.items.slice(0, 2).map((item) => (
+									<li>
+										{item.href ? <a href={item.href}>{item.title}</a> : <span>{item.title}</span>}
+										{item.detail && <small>{item.detail}</small>}
+									</li>
+								))}
+							</ul>
+						) : (
+							<p class="platform-empty">{card.empty}</p>
+						)}
+						{(card.metrics.length > 2 || card.items.length > 2) && (
+							<details class="platform-details">
+								<summary>更多动态</summary>
+								{card.metrics.length > 2 && (
+									<dl class="platform-metrics">
+										{card.metrics.slice(2).map((metric) => (
+											<div><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
+										))}
+									</dl>
+								)}
+								{card.items.length > 2 && <ul class="platform-items">
+									{card.items.slice(2).map((item) => (
+										<li>
+											{item.href ? <a href={item.href}>{item.title}</a> : <span>{item.title}</span>}
+											{item.detail && <small>{item.detail}</small>}
+										</li>
+									))}
+								</ul>}
+							</details>
+						)}
+						{card.updatedAt && (
+							<p class="platform-updated">更新于 <time datetime={card.updatedAt}>{formatDateToYYYYMMDD(new Date(card.updatedAt))}</time></p>
+						)}
+					</article>
+				))}
+			</div>
+		</guava-platform-activity>
+	</section>
+)}
+
+<style>
+	#platform-activity { scroll-margin-top: 5rem; }
+	guava-platform-activity { display: block; }
+	guava-platform-activity [hidden] { display: none; }
+	.platform-bar, .platform-switch, .platform-selector { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+	.platform-bar { justify-content: space-between; align-items: center; margin-bottom: 0.85rem; }
+	.platform-bar button {
+		min-height: 2.75rem;
+		padding: 0.35rem 0.75rem;
+		border: 1px solid var(--ed-rule);
+		border-radius: var(--ed-radius-pill);
+		color: var(--ed-ink-soft);
+		cursor: pointer;
+	}
+	.platform-bar button[aria-pressed="true"] { border-color: var(--ed-guava-green); background: var(--ed-guava-green-soft); color: var(--ed-ink); }
+	.platform-grid { display: grid; gap: var(--ed-gap); }
+	@media (min-width: 768px) { .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	guava-platform-activity[data-mode="showcase"] .platform-grid { grid-template-columns: minmax(0, 1fr); }
+	.platform-card {
+		min-width: 0;
+		padding: clamp(1rem, 2vw, 1.4rem);
+		border: 1px solid var(--ed-rule);
+		border-top: 2px solid var(--ed-guava-green);
+		border-radius: var(--ed-radius);
+		background: var(--ed-paper-raised);
+		color: var(--ed-ink);
+	}
+	.platform-card:nth-child(even) { border-top-color: var(--ed-guava-coral-ink); }
+	.platform-card__header { display: flex; align-items: center; gap: 0.75rem; }
+	.platform-mark, .platform-out { display: grid; flex: none; width: 2.5rem; height: 2.5rem; place-items: center; }
+	.platform-mark { border-radius: 50%; background: var(--ed-guava-green-soft); color: var(--ed-guava-green); font-size: 1.2rem; }
+	.platform-card:nth-child(even) .platform-mark { background: var(--ed-guava-coral-soft); color: var(--ed-guava-coral-ink); }
+	.platform-out { width: 2.75rem; height: 2.75rem; margin-inline-start: auto; border-radius: 50%; color: var(--ed-ink-soft); }
+	.platform-out:hover { background: var(--ed-guava-green-soft); color: var(--ed-guava-green); }
+	.platform-card__header h3 { margin: 0; font: 700 clamp(1.12rem, 2vw, 1.35rem)/1.3 var(--font-editorial-serif); }
+	.platform-card__header p, .platform-updated { margin: 0.16rem 0 0; color: var(--ed-ink-faint); font-size: 0.79rem; }
+	.platform-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem 1rem; margin: 1rem 0 0; }
+	.platform-metrics div { padding-block-start: 0.55rem; border-block-start: 1px solid var(--ed-rule); }
+	.platform-metrics dt { font-size: 0.77rem; color: var(--ed-ink-soft); }
+	.platform-metrics dd { margin: 0.18rem 0 0; font: 600 1rem/1.4 var(--font-editorial-mono); overflow-wrap: anywhere; }
+	.platform-items { margin: 0.7rem 0 0; padding: 0; list-style: none; }
+	.platform-items li { display: flex; justify-content: space-between; gap: 0.4rem 0.8rem; align-items: baseline; flex-wrap: wrap; padding-block: 0.38rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+	.platform-items small { font-size: 0.78rem; color: var(--ed-ink-faint); }
+	.platform-items a:hover { text-decoration: underline; }
+	.platform-empty { margin: 1rem 0 0; color: var(--ed-ink-soft); font-size: 0.9rem; }
+	.platform-details, .platform-updated { margin-block-start: 0.7rem; }
+	.platform-details summary { width: fit-content; cursor: pointer; color: var(--ed-guava-green); font-size: 0.84rem; }
+	guava-platform-activity :is(a,button,summary):focus-visible { outline: 2px solid var(--ed-guava-green); outline-offset: 3px; }
+</style>
+
+<script>
+	class GuavaPlatformActivity extends HTMLElement {
+		connectedCallback() {
+			if (this.dataset.initialized) return;
+			const controls = this.querySelector<HTMLElement>("[data-controls]");
+			const selector = this.querySelector<HTMLElement>("[data-selector]");
+			if (!controls || !selector) return;
+			const modes = [...controls.querySelectorAll<HTMLButtonElement>("[data-mode]")];
+			const buttons = [...selector.querySelectorAll<HTMLButtonElement>("[data-select]")];
+			const cards = [...this.querySelectorAll<HTMLElement>("[data-platform]")];
+			const display = (mode: string, active: string) => {
+				this.dataset.mode = mode;
+				this.dataset.active = active;
+				selector.hidden = mode !== "showcase";
+				for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+				for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.select === active));
+				for (const card of cards) card.hidden = mode === "showcase" && card.dataset.platform !== active;
+			};
+			for (const button of modes) button.addEventListener("click", () => display(button.dataset.mode ?? "overview", this.dataset.active ?? "steam"));
+			for (const button of buttons) button.addEventListener("click", () => display("showcase", button.dataset.select ?? "steam"));
+			controls.hidden = false;
+			this.dataset.initialized = "true";
+		}
+	}
+	if (!customElements.get("guava-platform-activity")) customElements.define("guava-platform-activity", GuavaPlatformActivity);
+</script>

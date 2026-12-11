@@ -16,7 +16,7 @@ const DEFAULT_ROOT = path.resolve(process.env.BLOG_ROOT || findDefaultRoot());
 const publicDir = path.join(__dirname, "public");
 const JSON_SCHEMA = yaml.JSON_SCHEMA;
 
-const BANGUMI_CATEGORIES = ["book", "anime", "music", "game", "real"];
+const BANGUMI_CATEGORIES = ["book", "anime", "music", "real"];
 const MOVIE_CATEGORIES = ["anime", "real"];
 const SUB_CATEGORIES = ["movie", "tv", "anime", "documentary"];
 const CHANGELOG_TYPES = ["feature", "improvement", "fix", "removal"];
@@ -439,7 +439,6 @@ function loadAll(root) {
 		(a, b) => dateValue(b.published) - dateValue(a.published) || a.title.localeCompare(b.title, "zh-Hans-CN"),
 	);
 	const music = readBangumiDir(root, "bangumi/music", ["music"]);
-	const games = readBangumiDir(root, "bangumi/game", ["game"]);
 	const moments = readMoments(root);
 	const changelog = readChangelog(root);
 	return {
@@ -449,7 +448,6 @@ function loadAll(root) {
 			books: books.length,
 			movies: movies.length,
 			music: music.length,
-			games: games.length,
 			moments: moments.length,
 			changelog: changelog.length,
 		},
@@ -457,7 +455,6 @@ function loadAll(root) {
 		books,
 		movies,
 		music,
-		games,
 		moments,
 		changelog,
 	};
@@ -735,14 +732,12 @@ function saveAll(root, payload) {
 	if (
 		Array.isArray(payload.books) ||
 		Array.isArray(payload.movies) ||
-		Array.isArray(payload.music) ||
-		Array.isArray(payload.games)
+		Array.isArray(payload.music)
 	) {
 		saveBangumi(root, [
 			...(Array.isArray(payload.books) ? payload.books : []),
 			...(Array.isArray(payload.movies) ? payload.movies : []),
 			...(Array.isArray(payload.music) ? payload.music : []),
-			...(Array.isArray(payload.games) ? payload.games : []),
 		]);
 	}
 	if (Array.isArray(payload.moments)) saveMoments(root, payload.moments);
