@@ -18,6 +18,9 @@ export type MusicPlayerConfig = {
 	// 是否在导航栏显示音乐播放器
 	showInNavbar?: boolean;
 
+	// 是否在首页显示播放器，复用全站唯一 MusicManager
+	showOnHomepage?: boolean;
+
 	// 是否在侧边栏显示音乐播放器组件
 	showInSidebar?: boolean;
 

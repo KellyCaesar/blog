@@ -962,25 +962,16 @@ const viewConfigStr = JSON.stringify({
         });
 
         // ── Cleanup on DOM removal ───────────────────────────────
-        var observer = new MutationObserver(function (mutations) {
-            for (var i = 0; i < mutations.length; i++) {
-                var removed = mutations[i].removedNodes;
-                for (var j = 0; j < removed.length; j++) {
-                    if (removed[j] === widget || (removed[j].contains && removed[j].contains(widget))) {
-                        // Widget removed from DOM – clean up event listeners
-                        Object.keys(handlers).forEach(function (name) {
-                            window.removeEventListener(name, handlers[name]);
-                        });
-                        observer.disconnect();
-                        clearTimeout(local.scrollTimeout);
-                        return;
-                    }
-                }
-            }
+        var observer = new MutationObserver(function () {
+            if (widget.isConnected) return;
+            // Swup can remove a containing page, rather than the widget itself.
+            Object.keys(handlers).forEach(function (name) {
+                window.removeEventListener(name, handlers[name]);
+            });
+            observer.disconnect();
+            clearTimeout(local.scrollTimeout);
         });
-        if (widget.parentNode) {
-            observer.observe(widget.parentNode, { childList: true });
-        }
+        observer.observe(document.body, { childList: true, subtree: true });
 
         // ── Init: either sync existing state or trigger init ─────
         var currentState = mgr.getState();
@@ -1025,5 +1016,8 @@ const viewConfigStr = JSON.stringify({
     @keyframes eq-bounce {
         0%, 100% { height: 4px; }
         50%      { height: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .eq-bars .eq-bar { animation: none; }
     }
 </style>

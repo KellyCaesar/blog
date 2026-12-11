@@ -1,0 +1,16 @@
+---
+import MusicPlayer from "@/components/features/MusicPlayer.astro";
+import HomeSectionHeading from "@/components/home/HomeSectionHeading.astro";
+import { musicPlayerConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+---
+
+{musicPlayerConfig.showOnHomepage && (
+	<section class="ed-section ed-home-music" style="--ed-delay: 180ms">
+		<HomeSectionHeading title={i18n(I18nKey.music)} english="PLAYLIST" icon="material-symbols:music-note-rounded" />
+		<div class="ed-card ed-home-music__card">
+			<MusicPlayer id="home-music-player" class="ed-home-music__player" />
+		</div>
+	</section>
+)}

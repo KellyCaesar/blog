@@ -186,6 +186,45 @@ html[data-wallpaper-mode="none"] #navbar .dropdown-trigger {
 	background: transparent;
 }
 
+/* 首页音乐面板与导航播放器共享状态。 */
+.ed-home-music__card {
+	height: auto;
+	padding: 1.25rem 1.5rem;
+}
+
+.ed-home-music__player .music-title {
+	font-family: var(--font-editorial-serif);
+	color: var(--ed-ink);
+}
+
+.ed-home-music__player .music-artist {
+	color: var(--ed-ink-soft);
+}
+
+@media (min-width: 768px) {
+	.ed-home-music__player {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr);
+		column-gap: 2rem;
+	}
+	.ed-home-music__player .music-header {
+		grid-column: 1;
+		grid-row: 1 / 3;
+		margin-bottom: 0;
+	}
+	.ed-home-music__player .music-controls {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	.ed-home-music__player .music-progress {
+		grid-column: 2;
+		grid-row: 2;
+	}
+	.ed-home-music__player :is(.lrc-drawer, .playlist-drawer) {
+		grid-column: 1 / -1;
+	}
+}
+
 @media (hover: hover) {
 	.ed-card:hover {
 		transform: translateY(-2px);

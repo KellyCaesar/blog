@@ -411,3 +411,73 @@ test("内页窄屏、明暗主题和键盘焦点", async ({ page }, testInfo) =>
 		"2px",
 	);
 });
+
+test("首页与导航播放器共享状态", async ({ page }) => {
+	await ready(page);
+	const grid = page.locator(".ed-home-bento");
+	await expect(grid.locator(".ed-featured")).toHaveCount(hasPosts ? 1 : 0);
+	await expect(grid.locator(".ed-now")).toBeVisible();
+	const home = grid.locator("#home-music-player");
+	await expect(home).toBeVisible();
+	await page.locator("#music-player-switch").click();
+	const navbar = page.locator("#music-nav-panel .music-player-widget");
+	await expect(home.locator(".music-title")).toHaveText("失眠的人");
+	const volume = home.locator(".vol-container");
+	const box = await volume.boundingBox();
+	if (!box) throw new Error("Home volume control is not visible");
+	await page.mouse.click(box.x + box.width * 0.8, box.y + box.height / 2);
+	await expect(volume).toHaveAttribute("aria-valuenow", "80");
+	await expect(navbar.locator(".vol-container")).toHaveAttribute(
+		"aria-valuenow",
+		"80",
+	);
+	await page.evaluate(() => window.__fireflyMusic?.setVolume(0));
+	await page.keyboard.press("Escape");
+	await home.locator(".btn-play").click();
+	await expect
+		.poll(() =>
+			page
+				.locator("audio")
+				.evaluate(
+					(audio: HTMLAudioElement) => !audio.paused && audio.currentTime > 0,
+				),
+		)
+		.toBe(true);
+	await expect(home.locator(".icon-pause")).toBeVisible();
+	// 滚回页首，让随下滚收起的导航栏重新出现。
+	await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+	await expect(page.locator("#navbar-wrapper")).not.toHaveClass(/navbar-hidden/);
+	await page.locator("#music-player-switch").click();
+	await expect(navbar.locator(".icon-pause")).toBeVisible();
+	await navbar.locator(".btn-next").click();
+	await expect(home.locator(".music-title")).toHaveText("下周同样时间");
+	await expect(navbar.locator(".music-title")).toHaveText("下周同样时间");
+	await page.keyboard.press("Escape");
+	await home.locator(".btn-drawer-toggle").click();
+	await expect(home.locator(".playlist-item")).toHaveCount(2);
+	await page.evaluate(() =>
+		Reflect.set(window, "verificationAudio", document.querySelector("audio")),
+	);
+	await page.locator('.ed-portals a[href="/TV-albums/"]').click();
+	await expect(page).toHaveURL(/\/TV-albums\/$/);
+	await page.goBack();
+	await expect(home).toHaveAttribute("data-music-init", "1");
+	await expect(home.locator(".music-title")).toHaveText("下周同样时间");
+	expect(
+		await page.evaluate(
+			() =>
+				Reflect.get(window, "verificationAudio") ===
+				document.querySelector("audio"),
+		),
+	).toBe(true);
+	await expect(page.locator("audio")).toHaveCount(1);
+	await home.locator(".btn-next").click();
+	await expect(home.locator(".music-title")).toHaveText("失眠的人");
+	await expect(home.locator(".icon-pause")).toBeVisible();
+	await home.locator(".btn-play").click();
+	await expect
+		.poll(() =>
+			page.locator("audio").evaluate((audio: HTMLAudioElement) => audio.paused),
+		)
+		.toBe(true);
+});

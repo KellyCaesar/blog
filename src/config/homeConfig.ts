@@ -79,7 +79,7 @@ export const homeConfig: HomeConfig = {
 		},
 		{
 			label: "最近在做",
-			value: "",
+			value: "整理芭乐通信的首页和栏目。",
 			icon: "material-symbols:edit-note-outline",
 		},
 	],

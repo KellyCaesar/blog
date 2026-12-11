@@ -4,6 +4,7 @@ import type { MusicPlayerConfig } from "../types/musicConfig";
 export const musicPlayerConfig: MusicPlayerConfig = {
 	// 是否在导航栏显示音乐播放器入口
 	showInNavbar: true,
+	showOnHomepage: true,
 
 	// 是否在侧边栏显示音乐播放器组件
 	showInSidebar: false,

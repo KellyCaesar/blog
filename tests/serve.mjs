@@ -18,6 +18,8 @@ const types = {
 	".woff2": "font/woff2",
 	".wasm": "application/wasm",
 	".xml": "application/xml",
+	".mp3": "audio/mpeg",
+	".lrc": "text/plain; charset=utf-8",
 };
 http
 	.createServer((req, res) => {
