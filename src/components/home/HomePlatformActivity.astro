@@ -11,9 +11,11 @@ interface Props {
 }
 
 const { cards } = Astro.props;
+const platformOrder: PlatformActivityCard["id"][] = ["github", "waken", "netease", "steam"];
+const orderedCards = platformOrder.flatMap((id) => cards.filter((card) => card.id === id));
 ---
 
-{cards.length > 0 && (
+{orderedCards.length > 0 && (
 	<section id="platform-activity" class="ed-section" aria-label="平台动态">
 		<HomeSectionHeading title="平台动态" english="PLATFORM ACTIVITY" icon="material-symbols:hub-outline" />
 		<guava-platform-activity>
@@ -23,7 +25,7 @@ const { cards } = Astro.props;
 					<button type="button" data-mode="showcase" aria-pressed="false">逐张查看</button>
 				</div>
 				<div class="platform-selector" role="group" aria-label="选择平台" data-selector hidden>
-					{cards.map((card, index) => (
+					{orderedCards.map((card, index) => (
 						<button type="button" data-select={card.id} aria-controls={`platform-card-${card.id}`} aria-pressed={index === 0}>
 							{card.name}
 						</button>
@@ -31,7 +33,7 @@ const { cards } = Astro.props;
 				</div>
 			</div>
 			<div class="platform-grid">
-				{cards.map((card) => (
+				{orderedCards.map((card) => (
 					<article id={`platform-card-${card.id}`} class="platform-card" data-platform={card.id} aria-labelledby={`platform-title-${card.id}`}>
 						<header class="platform-card__header">
 							<span class="platform-mark" aria-hidden="true"><Icon is:inline name={card.icon} /></span>
@@ -115,8 +117,26 @@ const { cards } = Astro.props;
 	}
 	.platform-bar button[aria-pressed="true"] { border-color: var(--ed-guava-green); background: var(--ed-guava-green-soft); color: var(--ed-ink); }
 	.platform-grid { display: grid; gap: var(--ed-gap); }
-	@media (min-width: 768px) { .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-	guava-platform-activity[data-mode="showcase"] .platform-grid { grid-template-columns: minmax(0, 1fr); }
+	@media (min-width: 768px) {
+		guava-platform-activity:not([data-mode="showcase"]) .platform-grid {
+			grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+			grid-template-areas:
+				"github waken"
+				"github netease"
+				"steam steam";
+		}
+		[data-platform="github"] { grid-area: github; }
+		[data-platform="waken"] { grid-area: waken; }
+		[data-platform="netease"] { grid-area: netease; }
+		[data-platform="steam"] { grid-area: steam; }
+		guava-platform-activity[data-mode="showcase"] .platform-card { grid-area: auto; }
+		[data-platform="steam"] > .platform-items {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.6rem 1.25rem;
+		}
+		[data-platform="steam"] .platform-item-link img { width: clamp(4rem, 8vw, 6.5rem); }
+	}
 	.platform-card {
 		min-width: 0;
 		padding: clamp(1rem, 2vw, 1.4rem);
@@ -126,11 +146,11 @@ const { cards } = Astro.props;
 		background: var(--ed-paper-raised);
 		color: var(--ed-ink);
 	}
-	.platform-card:nth-child(even) { border-top-color: var(--ed-guava-coral-ink); }
+	.platform-card:is([data-platform="waken"], [data-platform="steam"]) { border-top-color: var(--ed-guava-coral-ink); }
 	.platform-card__header { display: flex; align-items: center; gap: 0.75rem; }
 	.platform-mark, .platform-out { display: grid; flex: none; width: 2.5rem; height: 2.5rem; place-items: center; }
 	.platform-mark { border-radius: 50%; background: var(--ed-guava-green-soft); color: var(--ed-guava-green); font-size: 1.2rem; }
-	.platform-card:nth-child(even) .platform-mark { background: var(--ed-guava-coral-soft); color: var(--ed-guava-coral-ink); }
+	.platform-card:is([data-platform="waken"], [data-platform="steam"]) .platform-mark { background: var(--ed-guava-coral-soft); color: var(--ed-guava-coral-ink); }
 	.platform-out { width: 2.75rem; height: 2.75rem; margin-inline-start: auto; border-radius: 50%; color: var(--ed-ink-soft); }
 	.platform-out:hover { background: var(--ed-guava-green-soft); color: var(--ed-guava-green); }
 	.platform-card__header h3 { margin: 0; font: 700 clamp(1.12rem, 2vw, 1.35rem)/1.3 var(--font-editorial-serif); }
@@ -161,6 +181,7 @@ const { cards } = Astro.props;
 			const modes = [...controls.querySelectorAll<HTMLButtonElement>("[data-mode]")];
 			const buttons = [...selector.querySelectorAll<HTMLButtonElement>("[data-select]")];
 			const cards = [...this.querySelectorAll<HTMLElement>("[data-platform]")];
+			const first = cards[0]?.dataset.platform ?? "";
 			const display = (mode: string, active: string) => {
 				this.dataset.mode = mode;
 				this.dataset.active = active;
@@ -169,8 +190,8 @@ const { cards } = Astro.props;
 				for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.select === active));
 				for (const card of cards) card.hidden = mode === "showcase" && card.dataset.platform !== active;
 			};
-			for (const button of modes) button.addEventListener("click", () => display(button.dataset.mode ?? "overview", this.dataset.active ?? "steam"));
-			for (const button of buttons) button.addEventListener("click", () => display("showcase", button.dataset.select ?? "steam"));
+			for (const button of modes) button.addEventListener("click", () => display(button.dataset.mode ?? "overview", this.dataset.active ?? first));
+			for (const button of buttons) button.addEventListener("click", () => display("showcase", button.dataset.select ?? first));
 			controls.hidden = false;
 			this.dataset.initialized = "true";
 		}

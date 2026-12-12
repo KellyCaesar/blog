@@ -540,10 +540,16 @@ test("平台动态切换和旧游戏路由移除", async ({ page, request }) => 
 	await page.clock.install();
 	await ready(page);
 	const activity = page.locator("#platform-activity");
+	const github = activity.locator('[data-platform="github"]');
+	const steam = activity.locator('[data-platform="steam"]');
 	const waken = activity.locator('[data-platform="waken"]');
 	const status = waken.getByRole("status");
 	await expect(activity.locator('[data-platform="bilibili"]')).toHaveCount(0);
 	await expect(activity.locator("[data-platform]:visible")).toHaveCount(4);
+	const wide = await github.boundingBox();
+	const compact = await waken.boundingBox();
+	expect(wide?.width ?? 0).toBeGreaterThan(compact?.width ?? 0);
+	expect((await steam.boundingBox())?.width ?? 0).toBeGreaterThan(wide?.width ?? 0);
 	await expect(
 		page.locator('#navbar a[href="/#platform-activity"]'),
 	).toHaveCount(1);
@@ -572,6 +578,15 @@ test("平台动态切换和旧游戏路由移除", async ({ page, request }) => 
 	await expect(activity.locator('[data-platform="github"]')).toBeVisible();
 	await activity.getByRole("button", { name: "概览" }).click();
 	await expect(activity.locator("[data-platform]:visible")).toHaveCount(4);
+	await page.setViewportSize({ width: 320, height: 780 });
+	const positions = await activity.locator("[data-platform]").evaluateAll((cards) =>
+		cards.map((card) => {
+			const { x, y, width } = card.getBoundingClientRect();
+			return { x, y, width };
+		}),
+	);
+	expect(new Set(positions.map(({ x, width }) => `${x}/${width}`)).size).toBe(1);
+	expect(positions[0].y).toBeLessThan(positions.at(-1)?.y ?? 0);
 	for (const route of ["/games/", "/vndb/"]) {
 		expect((await request.get(route)).status(), route).toBe(404);
 	}
