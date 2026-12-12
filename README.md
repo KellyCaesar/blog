@@ -129,7 +129,7 @@ corepack pnpm dev
 
 Waken-wa 卡片显示公开的在线状态和当前活动。卡片在视口内时立即查询，此后每 30 秒刷新。通过 `src/config/platformActivityConfig.ts` 的 `waken.profileUrl` 指定 Waken-wa 站点。博客的 `/api/waken-status` 读取公开状态和正在进行的活动，向卡片提供应用名、设备类型、开始时间及可用的应用图标。查询失败时显示「暂时无法读取状态」。
 
-网易云可在 `src/config/platformActivityConfig.ts` 填写个人主页及愿意公开的精选条目，每条包含 `title`，可选 `detail`、`href`。未设置精选时展示站内本地歌单。
+网易云卡片在构建时同步 `netease.playlistId` 指定的公开歌单，默认展示歌单的前六首曲目。同步失败时沿用同一歌单的快照，仍可打开网易云歌单原页。也可填写手选曲目作为回退内容。首页播放器继续使用自己的本地音频列表。
 
 ## 部署
 

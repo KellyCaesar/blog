@@ -21,6 +21,7 @@ type AccountSnapshot = PlatformActivitySnapshot & { account: string };
 export type PlatformActivityCache = {
 	github?: AccountSnapshot;
 	steam?: AccountSnapshot & { vanity?: string };
+	netease?: AccountSnapshot;
 };
 
 export const platformActivityHref = "/#platform-activity";
@@ -30,7 +31,7 @@ export const platformActivityConfig: {
 	github: { username: string };
 	steam: { id: string; vanity: string };
 	waken: { profileUrl: string };
-	netease: CuratedActivity;
+	netease: CuratedActivity & { playlistId: string };
 } = {
 	enabled: true,
 	// 留空时沿用 profileConfig 中的 GitHub 主页。
@@ -38,6 +39,5 @@ export const platformActivityConfig: {
 	// 也可通过 STEAM_ID 提供，Web API Key 只从 STEAM_API_KEY 读取。
 	steam: { id: "", vanity: "Kinley7" },
 	waken: { profileUrl: "https://waken.kinley7.cn/" },
-	// 未配置收藏条目时，展示当前站内本地歌单。
-	netease: { profileUrl: "", items: [] },
+	netease: { profileUrl: "", items: [], playlistId: "957385831" },
 };

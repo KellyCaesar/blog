@@ -38,5 +38,37 @@
 				"href": "https://github.com/KellyCaesar/blog"
 			}
 		]
+	},
+	"netease": {
+		"account": "957385831",
+		"profileUrl": "https://music.163.com/playlist?id=957385831",
+		"updatedAt": "2026-12-12T05:00:42.430Z",
+		"metrics": [],
+		"items": [
+			{
+				"title": "CityTalk",
+				"detail": "马赫mood/夏辰熙"
+			},
+			{
+				"title": "秋天冬天",
+				"detail": "张震岳"
+			},
+			{
+				"title": "PeopleGetReady！",
+				"detail": "Vansdaddy/THOME"
+			},
+			{
+				"title": "小牌大耍",
+				"detail": "Billionhappy/Akemen"
+			},
+			{
+				"title": "快点来",
+				"detail": "Akemen"
+			},
+			{
+				"title": "You Break My Heart",
+				"detail": "马赫mood"
+			}
+		]
 	}
 }

@@ -1,7 +1,5 @@
-import { musicPlayerConfig } from "../config/musicConfig";
 import {
 	type PlatformActivityCache,
-	type PlatformActivityItem,
 	type PlatformActivitySnapshot,
 	platformActivityConfig,
 } from "../config/platformActivityConfig";
@@ -50,13 +48,8 @@ export function getHomePlatformActivity(): PlatformActivityCard[] {
 		? cache.steam
 		: undefined;
 	const { waken, netease } = platformActivityConfig;
-	const localMusic: PlatformActivityItem[] =
-		musicPlayerConfig.mode === "local"
-			? (musicPlayerConfig.local?.playlist ?? []).map(({ name, artist }) => ({
-					title: name,
-					detail: artist,
-				}))
-			: [];
+	const playlist =
+		cache.netease?.account === netease.playlistId ? cache.netease : undefined;
 
 	return [
 		{
@@ -88,11 +81,16 @@ export function getHomePlatformActivity(): PlatformActivityCard[] {
 			id: "netease",
 			name: "网易云音乐",
 			icon: "material-symbols:music-note-rounded",
-			caption: netease.items.length ? "音乐收藏" : "站内歌单",
-			empty: "暂无公开的音乐收藏。",
+			caption: netease.playlistId ? "个人歌单" : "音乐收藏",
+			empty: netease.playlistId ? "歌单曲目暂未同步。" : "暂无公开的音乐收藏。",
 			metrics: [],
-			profileUrl: netease.profileUrl,
-			items: netease.items.length ? netease.items : localMusic,
+			profileUrl:
+				netease.profileUrl ||
+				(netease.playlistId
+					? `https://music.163.com/playlist?id=${encodeURIComponent(netease.playlistId)}`
+					: ""),
+			items: playlist?.items ?? netease.items,
+			updatedAt: playlist?.updatedAt,
 		},
 		{
 			id: "github",

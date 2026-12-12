@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
+import { musicPlayerConfig } from "../src/config/musicConfig";
 import {
 	type PlatformActivityCache,
 	type PlatformActivityItem,
@@ -119,6 +120,58 @@ async function fetchSteam(
 	};
 }
 
+async function fetchNetease(
+	account: string,
+): Promise<NonNullable<PlatformActivityCache["netease"]>> {
+	const meting = musicPlayerConfig.meting;
+	const sources = [meting?.api, ...(meting?.fallbackApis ?? [])].filter(
+		Boolean,
+	);
+	const controller = new AbortController();
+	try {
+		const items = await Promise.any(
+			sources.map(async (source) => {
+				const url = source
+					.replace(":server", "netease")
+					.replace(":type", "playlist")
+					.replace(":id", account);
+				const response = await fetch(url, {
+					signal: AbortSignal.any([
+						controller.signal,
+						AbortSignal.timeout(10_000),
+					]),
+				});
+				if (!response.ok) throw new Error(`Meting HTTP ${response.status}`);
+				const data = await response.json();
+				if (!Array.isArray(data)) throw new Error("Invalid playlist response");
+				const entries: PlatformActivityItem[] = [];
+				for (const track of data) {
+					if (typeof track?.name !== "string" || !track.name.trim()) continue;
+					entries.push({
+						title: track.name.trim(),
+						detail:
+							typeof track.artist === "string"
+								? track.artist.trim()
+								: undefined,
+					});
+					if (entries.length === 6) break;
+				}
+				if (!entries.length) throw new Error("Playlist unavailable");
+				return entries;
+			}),
+		);
+		return {
+			account,
+			profileUrl: `https://music.163.com/playlist?id=${account}`,
+			updatedAt: new Date().toISOString(),
+			metrics: [],
+			items,
+		};
+	} finally {
+		controller.abort();
+	}
+}
+
 async function main(): Promise<void> {
 	if (!platformActivityConfig.enabled) return;
 	const previous: PlatformActivityCache = await readFile(output, "utf8")
@@ -128,11 +181,13 @@ async function main(): Promise<void> {
 	const steamId =
 		process.env.STEAM_ID?.trim() || platformActivityConfig.steam.id.trim();
 	const steamKey = process.env.STEAM_API_KEY?.trim();
-	const [github, steam] = await Promise.allSettled([
+	const playlistId = platformActivityConfig.netease.playlistId.trim();
+	const [github, steam, netease] = await Promise.allSettled([
 		githubAccount ? fetchGithub(githubAccount) : undefined,
 		steamKey && (steamId || platformActivityConfig.steam.vanity)
 			? fetchSteam(steamKey, steamId)
 			: undefined,
+		/^\d+$/.test(playlistId) ? fetchNetease(playlistId) : undefined,
 	]);
 	const next: PlatformActivityCache = {};
 	if (github.status === "fulfilled" && github.value) next.github = github.value;
@@ -149,6 +204,14 @@ async function main(): Promise<void> {
 			: previous.steam.vanity === platformActivityConfig.steam.vanity)
 	)
 		next.steam = previous.steam;
+	if (netease.status === "fulfilled" && netease.value)
+		next.netease = netease.value;
+	else if (previous.netease?.account === playlistId)
+		next.netease = previous.netease;
+	if (netease.status === "rejected")
+		console.warn(
+			"[PlatformActivity] 网易云歌单同步失败，沿用同一歌单的缓存（如有）。",
+		);
 	if (github.status === "rejected")
 		console.warn(
 			"[PlatformActivity] GitHub 同步失败，沿用同一账号的缓存（如有）。",
