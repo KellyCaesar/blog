@@ -20,7 +20,7 @@ import { getHomeData } from "@/utils/home-utils";
  * 完整文章列表已迁到 /posts/。
  *
  * 所有数据由 getHomeData() 一次性算好，子组件不各自读取内容集合；
- * 空模块（未配置或页面关闭）自动隐藏，不用演示数据填充。
+ * 空主稿和动态模块自动隐藏；已开启的栏目保留入口，不用演示数据填充。
  * WebSite + Person 的 JSON-LD 由 Layout.astro 在首页统一注入，这里不再重复。
  */
 const home = await getHomeData();

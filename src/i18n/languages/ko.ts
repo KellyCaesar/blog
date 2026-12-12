@@ -361,6 +361,12 @@ export const ko: Translation = {
 	[Key.homeFeatured]: "이번 호",
 	[Key.homeRecentDynamic]: "최근 소식",
 	[Key.homePortalIndex]: "생활 색인",
+	[Key.lifeOverview]: "일상",
+	[Key.notebooks]: "노트",
+	[Key.guestbookUnavailable]:
+		"방명록은 아직 열리지 않았습니다. 이메일로 연락해 주세요.",
+	[Key.emailContact]: "이메일로 연락",
+	[Key.lifeEmpty]: "아직 일상 기록이 없습니다. 차근차근 추가할 예정입니다.",
 	[Key.homeRandomPost]: "아무거나 보기",
 	[Key.homeAllPosts]: "전체 글",
 	[Key.homeViewAll]: "전체 보기",

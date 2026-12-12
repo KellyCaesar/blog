@@ -154,7 +154,7 @@ const PORTAL_DEFAULTS: Record<
 	notebooks: {
 		// 笔记本 / 足迹 / 规划暂无 i18n 键，默认不在 portalOrder 中；
 		// 需要展示时用 homeConfig.portals 覆盖文案即可（与 LifeStats 等组件保持同一种中文兜底写法）
-		title: "笔记本",
+		title: i18n(I18nKey.notebooks),
 		description: "",
 		icon: "material-symbols:book-outline",
 		href: "/moments/notebooks/",

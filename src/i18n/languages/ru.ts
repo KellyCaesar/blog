@@ -427,6 +427,12 @@ export const ru: Translation = {
 	[Key.homeFeatured]: "Главное за выпуск",
 	[Key.homeRecentDynamic]: "Последние записи",
 	[Key.homePortalIndex]: "Индекс жизни",
+	[Key.lifeOverview]: "Жизнь",
+	[Key.notebooks]: "Заметки",
+	[Key.guestbookUnavailable]:
+		"Гостевая книга пока закрыта. Свяжитесь со мной по почте.",
+	[Key.emailContact]: "Написать по почте",
+	[Key.lifeEmpty]: "Записей пока нет. Они появятся позже.",
 	[Key.homeRandomPost]: "Случайная статья",
 	[Key.homeAllPosts]: "Все статьи",
 	[Key.homeViewAll]: "Смотреть все",

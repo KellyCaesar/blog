@@ -53,6 +53,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "material-symbols:person",
 		children: [
 			// 动态
+			{
+				name: "生活",
+				url: "/moments/",
+				icon: "material-symbols:local-cafe",
+				pageKey: "moments",
+			},
 			LinkPresets.Dynamic,
 
 			// 项目
@@ -60,6 +66,18 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 			// 相册
 			LinkPresets.Gallery,
+			{
+				name: "笔记本",
+				url: "/moments/notebooks/",
+				icon: "material-symbols:menu-book-outline",
+				pageKey: "notebooks",
+			},
+			{
+				name: "留言板",
+				url: "/moments/guestbook/",
+				icon: "material-symbols:chat",
+				pageKey: "guestbook",
+			},
 
 			// 书签导航
 			LinkPresets.Booknav,

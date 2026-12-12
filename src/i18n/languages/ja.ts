@@ -415,6 +415,12 @@ export const ja: Translation = {
 	[Key.homeFeatured]: "今号の特集",
 	[Key.homeRecentDynamic]: "最近の投稿",
 	[Key.homePortalIndex]: "ライフ索引",
+	[Key.lifeOverview]: "暮らし",
+	[Key.notebooks]: "ノート",
+	[Key.guestbookUnavailable]:
+		"メッセージの受付はまだ始まっていません。メールでご連絡ください。",
+	[Key.emailContact]: "メールで連絡",
+	[Key.lifeEmpty]: "まだ暮らしの記録はありません。少しずつ追加していきます。",
 	[Key.homeRandomPost]: "おまかせ",
 	[Key.homeAllPosts]: "すべての記事",
 	[Key.homeViewAll]: "すべて見る",

@@ -5,6 +5,7 @@ import { glob } from "glob";
 import matter from "gray-matter";
 import type { Root, RootContent } from "hast";
 import { fromHtml } from "hast-util-from-html";
+import { galleryConfig } from "../src/config/galleryConfig";
 import { siteConfig } from "../src/config/siteConfig";
 import { isPagePathEnabled } from "../src/utils/page-registry";
 import { outputPathToRoute } from "./page-outputs";
@@ -28,6 +29,13 @@ const required = [
 	"TV-albums/index.html",
 	"booknav/index.html",
 	"changelog/index.html",
+	"books/index.html",
+	"dynamic/index.html",
+	"moments/index.html",
+	"moments/gallery/index.html",
+	"moments/notebooks/index.html",
+	"moments/guestbook/index.html",
+	"api/dynamic.json",
 	"404.html",
 	"pagefind/pagefind.js",
 	"rss.xml",
@@ -56,6 +64,21 @@ for (const slug of drafts) {
 }
 
 let pages = 0;
+for (const album of galleryConfig.albums.filter((item) => item.draft)) {
+	for (const file of [
+		`gallery/${album.id}`,
+		`moments/gallery/${album.id}/index.html`,
+	]) {
+		assert.equal(
+			await fs.access(path.join(root, file)).then(
+				() => true,
+				() => false,
+			),
+			false,
+			`Draft album output remains: ${file}`,
+		);
+	}
+}
 for (const file of await glob("**/*.html", { cwd: root })) {
 	const route = outputPathToRoute(file);
 	assert(isPagePathEnabled(route), `Disabled output remains: ${route}`);

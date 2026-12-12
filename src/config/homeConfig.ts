@@ -91,6 +91,8 @@ export const homeConfig: HomeConfig = {
 		"moviesGames",
 		"booknav",
 		"guestbook",
+		"dynamic",
+		"notebooks",
 	],
 
 	// 入口文案覆盖（标题 / 说明 / 图标），未覆盖的字段使用内置默认值

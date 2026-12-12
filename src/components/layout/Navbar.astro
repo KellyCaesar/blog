@@ -68,7 +68,7 @@ const hasDisplaySettings =
 	showThemeColor || isWallpaperSwitchable || allowLayoutSwitch;
 
 // 解析导航栏链接（按 siteConfig.pages 过滤 + i18n 名称），桌面下拉与移动抽屉共用
-const links: NavBarLink[] = await resolveNavMenuLinks();
+const links: NavBarLink[] = resolveNavMenuLinks();
 
 // 处理导航栏 Logo 图片，image / url 类型支持亮暗色分别设置
 const logoConfig = siteConfig.navbar.logo;

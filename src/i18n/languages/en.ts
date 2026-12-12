@@ -423,6 +423,12 @@ export const en: Translation = {
 	[Key.homeFeatured]: "This Issue",
 	[Key.homeRecentDynamic]: "Latest Updates",
 	[Key.homePortalIndex]: "Life Index",
+	[Key.lifeOverview]: "Life",
+	[Key.notebooks]: "Notebooks",
+	[Key.guestbookUnavailable]:
+		"The guestbook is not open yet. You can contact me by email.",
+	[Key.emailContact]: "Contact by email",
+	[Key.lifeEmpty]: "No life updates yet. More will follow.",
 	[Key.homeRandomPost]: "Surprise Me",
 	[Key.homeAllPosts]: "All Posts",
 	[Key.homeViewAll]: "View all",

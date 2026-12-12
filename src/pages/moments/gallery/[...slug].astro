@@ -7,7 +7,11 @@ import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/pages/gallery-album.css";
-import { getAlbumCover, scanAlbumPhotos } from "@/utils/gallery-utils";
+import {
+	getAlbumCover,
+	getPublishedAlbums,
+	scanAlbumPhotos,
+} from "@/utils/gallery-utils";
 import { getLqipProps } from "@/utils/lqip-utils";
 import { url } from "@/utils/url-utils";
 
@@ -17,13 +21,13 @@ if (!siteConfig.pages.gallery) {
 }
 
 export function getStaticPaths() {
-	return galleryConfig.albums.map((album) => ({
+	return getPublishedAlbums().map((album) => ({
 		params: { slug: album.id },
 	}));
 }
 
 const { slug: albumId } = Astro.params;
-const albumMeta = galleryConfig.albums.find((a) => a.id === albumId);
+const albumMeta = getPublishedAlbums().find((a) => a.id === albumId);
 
 if (!albumMeta) {
 	return Astro.redirect("/404/");
