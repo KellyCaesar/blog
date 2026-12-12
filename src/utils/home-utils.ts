@@ -6,7 +6,10 @@ import { i18n } from "@/i18n/translation";
 import type { HomeNowItem, HomePortalKey } from "@/types/config";
 import { getSortedPosts, getSortedPostsList } from "./content-utils";
 import { dynamicPlainText, sortDynamics } from "./dynamic-utils";
-import { getHomePlatformActivity, type PlatformActivityCard } from "./platform-activity";
+import {
+	getHomePlatformActivity,
+	type PlatformActivityCard,
+} from "./platform-activity";
 import { getPublicContentState } from "./public-content";
 import {
 	getLatestActivityDate,

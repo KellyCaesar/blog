@@ -1,8 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
 import HomeGithubCalendar from "@/components/home/HomeGithubCalendar.astro";
-import HomeSectionHeading from "@/components/home/HomeSectionHeading.astro";
 import HomePlatformPresence from "@/components/home/HomePlatformPresence.astro";
+import HomeSectionHeading from "@/components/home/HomeSectionHeading.astro";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import type { PlatformActivityCard } from "@/utils/platform-activity";
 
@@ -11,8 +11,15 @@ interface Props {
 }
 
 const { cards } = Astro.props;
-const platformOrder: PlatformActivityCard["id"][] = ["github", "waken", "netease", "steam"];
-const orderedCards = platformOrder.flatMap((id) => cards.filter((card) => card.id === id));
+const platformOrder: PlatformActivityCard["id"][] = [
+	"github",
+	"waken",
+	"netease",
+	"steam",
+];
+const orderedCards = platformOrder.flatMap((id) =>
+	cards.filter((card) => card.id === id),
+);
 ---
 
 {orderedCards.length > 0 && (
