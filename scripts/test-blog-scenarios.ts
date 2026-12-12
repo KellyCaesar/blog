@@ -94,6 +94,7 @@ function browser(root: string, hasPosts: boolean): void {
 		BLOG_TEST_SITE_ROOT: root,
 		BLOG_TEST_HAS_POSTS: String(hasPosts),
 		BLOG_TEST_SCENARIO: hasPosts ? "one-post" : "zero-posts",
+		BLOG_TEST_TOC_FIXTURE: hasPosts ? "/posts/__smoke__/acceptance/" : "",
 	});
 }
 

@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
-const hasPosts = process.env.BLOG_TEST_HAS_POSTS === "true";
+let hasPosts = false;
+const tocFixture = process.env.BLOG_TEST_TOC_FIXTURE;
 const query = "下周同样时间";
 const resultLink = '#search-panel a[href="/TV-albums/"]';
 
@@ -13,11 +14,19 @@ async function ready(page: Page, route = "/"): Promise<void> {
 	).not.toHaveAttribute("ssr", "");
 }
 
-test("公开内容入口与关闭路由", async ({ page, request }) => {
+test.beforeAll(async ({ request }) => {
+	const response = await request.get("/api/allPostMeta.json");
+	expect(response.ok()).toBeTruthy();
+	const posts = await response.json();
+	expect(Array.isArray(posts)).toBe(true);
+	hasPosts = posts.length > 0;
+	const expected = process.env.BLOG_TEST_HAS_POSTS;
+	if (expected !== undefined) expect(hasPosts).toBe(expected === "true");
+});
+
+test("公开内容入口、恢复栏目与草稿边界", async ({ page, request }) => {
 	await ready(page);
-	await expect(page.locator('#navbar a[href="/posts/"]')).toHaveCount(
-		hasPosts ? 1 : 0,
-	);
+	await expect(page.locator('#navbar a[href="/posts/"]')).toHaveCount(1);
 	await expect(page.locator(".ed-action--solid")).toHaveAttribute(
 		"href",
 		hasPosts ? "/posts/" : "/about/",
@@ -31,12 +40,25 @@ test("公开内容入口与关闭路由", async ({ page, request }) => {
 		"/books/",
 		"/dynamic/",
 		"/moments/",
+		"/moments/gallery/",
+		"/moments/notebooks/",
 		"/moments/guestbook/",
 		"/guestbook/",
+		"/api/dynamic.json",
+	]) {
+		expect((await request.get(route)).status(), route).toBe(200);
+	}
+	for (const route of [
 		"/gallery/encrypted-test/",
+		"/gallery/firefly-2026/",
+		"/gallery/firefly-2026/cover.avif",
+		"/gallery/firefly-2026/urls.txt",
+		"/gallery/encrypted-test/urls.txt",
+		"/moments/gallery/encrypted-test/",
 		"/moments/gallery/firefly-2026/",
 		"/life/routines/",
-		"/api/dynamic.json",
+		"/projects/",
+		"/dynamic/comments/",
 	]) {
 		expect((await request.get(route)).status(), route).toBe(404);
 	}
@@ -150,7 +172,7 @@ test("手机搜索聚焦与父级链接", async ({ page }, testInfo) => {
 	await page.keyboard.press("Tab");
 	await expect(page.locator(".mobile-menu-close")).toBeFocused();
 	const parent = page.locator(
-		`#nav-menu-panel .mobile-menu-parent > a[href="${hasPosts ? "/posts/" : "/TV-albums/"}"]`,
+		`#nav-menu-panel .mobile-menu-parent > a[href="${hasPosts ? "/posts/" : "/books/"}"]`,
 	);
 	const row = parent.locator("..");
 	await row.locator("button").click();
@@ -161,7 +183,7 @@ test("手机搜索聚焦与父级链接", async ({ page }, testInfo) => {
 	});
 	await parent.click();
 	await expect(page).toHaveURL(
-		new RegExp(`${hasPosts ? "/posts/" : "/TV-albums/"}$`),
+		new RegExp(`${hasPosts ? "/posts/" : "/books/"}$`),
 	);
 	await expect(page.locator("#nav-menu-panel")).toHaveAttribute(
 		"aria-hidden",
@@ -192,7 +214,7 @@ test("响应式、主题、Swup 往返及唯一播放器", async ({ page }, test
 				.evaluate(
 					(el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
 				),
-		).toBe(2);
+		).toBe(width >= 1280 ? 4 : width >= 768 ? 3 : 2);
 		for (const selector of [".ed-portal__title", ".ed-portal__desc"]) {
 			for (const node of await page.locator(selector).all()) {
 				expect(
@@ -267,8 +289,8 @@ test("本地封面、单一标题与无目录空列", async ({ page }) => {
 	) {
 		await expect(page.locator("#left-sidebar")).toBeHidden();
 	}
-	if (hasPosts) {
-		await page.goto("/posts/__smoke__/acceptance/");
+	if (tocFixture) {
+		await page.goto(tocFixture);
 		await expect(page.locator("#sidebar-toc")).toBeVisible();
 		await expect(page.locator("#sidebar-toc")).toContainText("验收章节");
 	}
@@ -357,6 +379,12 @@ test("内页窄屏、明暗主题和键盘焦点", async ({ page }, testInfo) =>
 		"/posts/",
 		"/changelog/",
 		"/bangumi/real/congmingzhen/",
+		"/books/",
+		"/dynamic/",
+		"/moments/",
+		"/moments/gallery/",
+		"/moments/notebooks/",
+		"/moments/guestbook/",
 	]) {
 		await ready(page, route);
 		await expect(page.locator("h1")).toHaveCount(1);
@@ -409,6 +437,25 @@ test("内页窄屏、明暗主题和键盘焦点", async ({ page }, testInfo) =>
 		"outline-width",
 		"2px",
 	);
+});
+
+test("恢复栏目空状态", async ({ page }) => {
+	test.setTimeout(60000);
+	for (const [route, empty] of [
+		["/books/", "书架上还没有书籍"],
+		["/dynamic/", "还没有发布动态"],
+		["/moments/", "暂时没有生活记录"],
+		["/moments/gallery/", "暂无相册"],
+		["/moments/notebooks/", "还没有日记本"],
+		["/moments/guestbook/", "留言暂未开放"],
+	]) {
+		await ready(page, route);
+		await expect(page.locator("#swup-container")).toContainText(empty);
+		await expect(page.locator("h1")).toHaveCount(1);
+	}
+	await expect(
+		page.locator('#swup-container a[href^="mailto:"]'),
+	).toBeVisible();
 });
 
 test("首页与导航播放器共享状态", async ({ page }) => {
