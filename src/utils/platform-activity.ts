@@ -28,6 +28,7 @@ export type PlatformActivityCard = Omit<
 	caption: string;
 	empty: string;
 	updatedAt?: string;
+	contributions?: Record<string, number>;
 };
 
 export function getHomePlatformActivity(): PlatformActivityCard[] {

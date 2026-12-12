@@ -19,7 +19,7 @@ export type PlatformActivitySnapshot = {
 
 type AccountSnapshot = PlatformActivitySnapshot & { account: string };
 export type PlatformActivityCache = {
-	github?: AccountSnapshot;
+	github?: AccountSnapshot & { contributions?: Record<string, number> };
 	steam?: AccountSnapshot & { vanity?: string };
 	netease?: AccountSnapshot;
 };

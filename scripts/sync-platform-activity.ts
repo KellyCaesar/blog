@@ -120,12 +120,36 @@ async function fetchSteam(
 	};
 }
 
+async function fetchGithubContributions(
+	account: string,
+): Promise<Record<string, number>> {
+	const url = `https://github.com/users/${encodeURIComponent(account)}/contributions`;
+	const response = await fetch(url, { signal: AbortSignal.timeout(8_000) });
+	if (!response.ok) throw new Error(`GitHub calendar HTTP ${response.status}`);
+	const first = new Date();
+	first.setUTCDate(first.getUTCDate() - first.getUTCDay() - 11 * 7);
+	const start = first.toISOString().slice(0, 10);
+	const end = new Date().toISOString().slice(0, 10);
+	const entries = new Map<string, number>();
+	for (const [tag] of (await response.text()).matchAll(/<td\b[^>]*>/gi)) {
+		const date = tag.match(/\bdata-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
+		const level = tag.match(/\bdata-level="([0-4])"/)?.[1];
+		if (date && level !== undefined && date >= start && date <= end)
+			entries.set(date, Number(level));
+	}
+	if (entries.size < 70)
+		throw new Error("Incomplete GitHub contribution calendar");
+	return Object.fromEntries(
+		[...entries].sort(([a], [b]) => a.localeCompare(b)),
+	);
+}
+
 async function fetchNetease(
 	account: string,
 ): Promise<NonNullable<PlatformActivityCache["netease"]>> {
 	const meting = musicPlayerConfig.meting;
 	const sources = [meting?.api, ...(meting?.fallbackApis ?? [])].filter(
-		Boolean,
+		(source): source is string => Boolean(source),
 	);
 	const controller = new AbortController();
 	try {
@@ -182,20 +206,40 @@ async function main(): Promise<void> {
 		process.env.STEAM_ID?.trim() || platformActivityConfig.steam.id.trim();
 	const steamKey = process.env.STEAM_API_KEY?.trim();
 	const playlistId = platformActivityConfig.netease.playlistId.trim();
-	const [github, steam, netease] = await Promise.allSettled([
+	const [github, steam, netease, contributions] = await Promise.allSettled([
 		githubAccount ? fetchGithub(githubAccount) : undefined,
 		steamKey && (steamId || platformActivityConfig.steam.vanity)
 			? fetchSteam(steamKey, steamId)
 			: undefined,
 		/^\d+$/.test(playlistId) ? fetchNetease(playlistId) : undefined,
+		githubAccount ? fetchGithubContributions(githubAccount) : undefined,
 	]);
 	const next: PlatformActivityCache = {};
-	if (github.status === "fulfilled" && github.value) next.github = github.value;
-	else if (
-		githubAccount &&
+	const previousGithub =
 		previous.github?.account.toLowerCase() === githubAccount.toLowerCase()
-	)
-		next.github = previous.github;
+			? previous.github
+			: undefined;
+	if (github.status === "fulfilled" && github.value) next.github = github.value;
+	else if (previousGithub) next.github = previousGithub;
+	const calendar =
+		contributions.status === "fulfilled"
+			? contributions.value
+			: previousGithub?.contributions;
+	if (calendar) {
+		next.github = {
+			account: githubAccount,
+			profileUrl: `https://github.com/${encodeURIComponent(githubAccount)}`,
+			updatedAt: new Date().toISOString(),
+			metrics: [],
+			items: [],
+			...next.github,
+			contributions: calendar,
+		};
+	}
+	if (contributions.status === "rejected")
+		console.warn(
+			"[PlatformActivity] GitHub 贡献日历同步失败，沿用同一账号的缓存（如有）。",
+		);
 	if (steam.status === "fulfilled" && steam.value) next.steam = steam.value;
 	else if (
 		previous.steam &&

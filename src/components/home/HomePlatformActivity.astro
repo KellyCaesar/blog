@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import HomeGithubCalendar from "@/components/home/HomeGithubCalendar.astro";
 import HomeSectionHeading from "@/components/home/HomeSectionHeading.astro";
 import HomePlatformPresence from "@/components/home/HomePlatformPresence.astro";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
@@ -45,6 +46,7 @@ const { cards } = Astro.props;
 							)}
 						</header>
 						{(card.id === "waken" || card.id === "steam") && <HomePlatformPresence platform={card.id} />}
+						{card.contributions && <HomeGithubCalendar contributions={card.contributions} />}
 						{card.metrics.length > 0 && (
 							<dl class="platform-metrics">
 								{card.metrics.slice(0, 2).map((metric) => (
