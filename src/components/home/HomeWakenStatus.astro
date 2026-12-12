@@ -1,5 +1,19 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
 <guava-waken-status>
 	<p role="status" data-state="pending">等待查询</p>
+	<div data-activity hidden>
+		<span class="activity-icon" aria-hidden="true">
+			<Icon name="material-symbols:apps-rounded" />
+			<img alt="" width="28" height="28" referrerpolicy="no-referrer" hidden />
+		</span>
+		<div>
+			<p data-app></p>
+			<p data-activity-detail hidden></p>
+		</div>
+	</div>
 	<p data-checked hidden>检查于 <time></time></p>
 </guava-waken-status>
 
@@ -10,12 +24,20 @@
 	[data-state="online"]::before { background: var(--ed-guava-green); }
 	[data-state="unavailable"]::before { background: var(--ed-guava-coral-ink); }
 	[data-checked] { margin-block-start: 0.25rem; color: var(--ed-ink-faint); font-size: 0.79rem; }
+	[data-activity] { display: flex; align-items: center; gap: 0.65rem; margin-block-start: 0.55rem; }
+	[hidden] { display: none; }
+	.activity-icon { position: relative; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 0.35rem; background: var(--ed-guava-green-soft); }
+	.activity-icon img { position: absolute; inset: 0; border-radius: inherit; }
+	[data-app] { font-size: 0.9rem; overflow-wrap: anywhere; }
+	[data-activity-detail] { color: var(--ed-ink-faint); font-size: 0.79rem; }
 </style>
 
 <script>
 	const refreshIntervalMs = 30_000;
 	const formatTime = new Intl.DateTimeFormat("zh-CN", { timeStyle: "medium" });
 	const labels = { online: "在线", offline: "离线", unavailable: "暂时无法读取状态" };
+	const deviceLabels: Record<string, string> = { desktop: "电脑", mobile: "手机", tablet: "平板" };
+	type Activity = { name?: string; device?: string; startedAt?: string; iconUrl?: string };
 
 	class GuavaWakenStatus extends HTMLElement {
 		private visible = false;
@@ -54,12 +76,38 @@
 			}
 		};
 
+		private showActivity(activity?: Activity) {
+			const row = this.querySelector<HTMLElement>("[data-activity]");
+			const app = this.querySelector<HTMLElement>("[data-app]");
+			const detail = this.querySelector<HTMLElement>("[data-activity-detail]");
+			const icon = this.querySelector<HTMLImageElement>(".activity-icon img");
+			if (!row || !app || !detail || !icon) return;
+			row.hidden = typeof activity?.name !== "string" || !activity.name;
+			app.textContent = row.hidden ? "" : (activity?.name ?? "");
+			const device = activity?.device ? deviceLabels[activity.device] : undefined;
+			const minutes = Math.floor((Date.now() - Date.parse(activity?.startedAt ?? "")) / 60_000);
+			const duration = minutes >= 0 ? minutes < 1 ? "刚刚开始" : `已持续 ${minutes} 分钟` : undefined;
+			detail.textContent = [device, duration].filter(Boolean).join(" · ");
+			detail.hidden = !detail.textContent;
+			const iconUrl = activity?.iconUrl;
+			if (!iconUrl) {
+				icon.hidden = true;
+				icon.removeAttribute("src");
+			} else if (icon.getAttribute("src") !== iconUrl) {
+				icon.hidden = true;
+				icon.onload = () => { icon.hidden = false; };
+				icon.onerror = () => { icon.hidden = true; };
+				icon.src = iconUrl;
+			}
+		}
+
 		private async refresh() {
 			this.timer = undefined;
 			const request = new AbortController();
 			this.request = request;
 			const timeout = window.setTimeout(() => request.abort(), 8_000);
 			let state: keyof typeof labels = "unavailable";
+			let activity: Activity | undefined;
 			try {
 				const response = await fetch("/api/waken-status", {
 					cache: "no-store",
@@ -69,6 +117,7 @@
 				if (response.ok) {
 					const status = await response.json();
 					if (typeof status?.isOnline === "boolean") state = status.isOnline ? "online" : "offline";
+					if (state === "online") activity = status.activity;
 				}
 			} catch {
 				// 查询失败时，沿用 unavailable 状态。
@@ -78,6 +127,7 @@
 
 			if (this.request !== request) return;
 			this.request = undefined;
+			this.showActivity(activity);
 			const status = this.querySelector<HTMLElement>("[data-state]");
 			const checked = this.querySelector<HTMLElement>("[data-checked]");
 			const time = this.querySelector("time");

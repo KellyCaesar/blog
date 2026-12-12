@@ -535,7 +535,7 @@ test("平台动态切换和旧游戏路由移除", async ({ page, request }) => 
 			await route.fulfill({ status: 503 });
 			return;
 		}
-		await route.fulfill({ json: { isOnline } });
+		await route.fulfill({ json: { isOnline, activity: isOnline ? { name: "Visual Studio Code", device: "desktop" } : undefined } });
 	});
 	await page.clock.install();
 	await ready(page);
@@ -555,10 +555,13 @@ test("平台动态切换和旧游戏路由移除", async ({ page, request }) => 
 		waken.getByRole("link", { name: "访问 Waken-wa 主页" }),
 	).toHaveAttribute("href", "https://waken.kinley7.cn/");
 	await expect(status).toHaveText("在线");
+	await expect(waken.getByText("Visual Studio Code")).toBeVisible();
+	await expect(waken.getByText("电脑", { exact: true })).toBeVisible();
 	await expect(waken.locator("time")).toBeVisible();
 	isOnline = false;
 	await page.clock.fastForward(30_000);
 	await expect(status).toHaveText("离线");
+	await expect(waken.getByText("Visual Studio Code")).toHaveCount(0);
 	isOnline = undefined;
 	await page.clock.fastForward(30_000);
 	await expect(status).toHaveText("暂时无法读取状态");
