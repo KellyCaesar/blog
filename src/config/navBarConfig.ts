@@ -4,7 +4,10 @@ import {
 	type NavBarSearchConfig,
 	NavBarSearchMethod,
 } from "../types/config";
-import { platformActivityConfig, platformActivityHref } from "./platformActivityConfig";
+import {
+	platformActivityConfig,
+	platformActivityHref,
+} from "./platformActivityConfig";
 import { siteConfig } from "./siteConfig";
 
 // ============================================================================

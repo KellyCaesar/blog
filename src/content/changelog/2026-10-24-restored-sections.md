@@ -1,4 +1,5 @@
 ---
+
 version: "1.36.7"
 date: 2026-10-24
 type: "improvement"
