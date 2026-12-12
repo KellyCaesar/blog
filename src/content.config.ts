@@ -3,9 +3,9 @@ import type { ImageMetadata } from "astro";
 import type { CollectionConfig, SchemaContext } from "astro/content/config";
 import { glob } from "astro/loaders";
 import { type ZodType, z } from "astro/zod";
-import type { BangumiTrack } from "./types/bangumi";
 import type { MusicGenreId } from "./config/musicGenreConfig";
 import { musicGenreIds } from "./config/musicGenreConfig";
+import type { BangumiTrack } from "./types/bangumi";
 
 type PostData = {
 	title: string;
@@ -169,7 +169,7 @@ const momentsCollection: ContentCollection<MomentData> = defineCollection({
 type BangumiData = {
 	title: string;
 	name_cn?: string;
-	category: "book" | "anime" | "music" | "game" | "real";
+	category: "book" | "anime" | "music" | "real";
 	subcategory?: "movie" | "tv" | "anime" | "documentary";
 	status: number; // 1: 想看, 2: 看过, 3: 在看, 4: 搁置, 5: 抛弃
 	image: ImageMetadata | string;
@@ -198,7 +198,7 @@ const bangumiSchema: (ctx: SchemaContext) => ZodType<BangumiData> = ({
 		title: z.string(),
 		name_cn: z.string().optional(),
 		category: z
-			.enum(["book", "anime", "music", "game", "real"])
+			.enum(["book", "anime", "music", "real"])
 			.default("anime"),
 		subcategory: z.enum(["movie", "tv", "anime", "documentary"]).optional(),
 		status: z.number().min(1).max(5).default(2), // 1: 想看, 2: 看过, 3: 在看, 4: 搁置, 5: 抛弃
@@ -237,7 +237,7 @@ const bangumiSchema: (ctx: SchemaContext) => ZodType<BangumiData> = ({
 
 const bangumiCollection: ContentCollection<BangumiData> = defineCollection({
 	loader: glob({
-		pattern: "**/*.{md,mdx,yaml,yml}",
+		pattern: ["**/*.{md,mdx,yaml,yml}", "!game/**"],
 		base: "./src/content/bangumi",
 	}),
 	schema: bangumiSchema,
@@ -431,71 +431,6 @@ const albumCollection: ContentCollection<AlbumData> = defineCollection({
 	schema: albumSchema,
 });
 
-type GameAchievementData = {
-	name: string;
-	image: string;
-	url: string;
-	achieved: boolean;
-	unlock_time?: number;
-};
-
-type GameItemData = {
-	name: string;
-	hours: number;
-	minutes: number;
-	cover: string;
-	last_played: string;
-	store_url: string;
-	earned_achievements: number;
-	total_achievements: number;
-	achievements: GameAchievementData[];
-	// Steam appid（同步脚本写入）
-	appid?: number;
-};
-
-const gameAchievementSchema = z.object({
-	name: z.string().default(""),
-	image: z.string().optional().default(""),
-	url: z.string().optional().default(""),
-	achieved: z.boolean().optional().default(false),
-	unlock_time: z.number().optional(),
-});
-
-const gameItemSchema = z.object({
-	name: z.string(),
-	hours: z.number().optional().default(0),
-	minutes: z.number().optional().default(0),
-	cover: z.string().optional().default(""),
-	last_played: z.string().optional().default(""),
-	store_url: z.string().optional().default(""),
-	earned_achievements: z.number().optional().default(0),
-	total_achievements: z.number().optional().default(0),
-	achievements: z.array(gameAchievementSchema).optional().default([]),
-	// Steam appid（同步脚本写入）
-	appid: z.number().optional(),
-});
-
-type GamesData = {
-	steam: GameItemData[];
-	switch: GameItemData[];
-	xbox: GameItemData[];
-	epic: GameItemData[];
-	playstation: GameItemData[];
-};
-
-const gamesSchema: ZodType<GamesData> = z.object({
-	steam: z.array(gameItemSchema).optional().default([]),
-	switch: z.array(gameItemSchema).optional().default([]),
-	xbox: z.array(gameItemSchema).optional().default([]),
-	epic: z.array(gameItemSchema).optional().default([]),
-	playstation: z.array(gameItemSchema).optional().default([]),
-});
-
-const gamesCollection: ContentCollection<GamesData> = defineCollection({
-	loader: glob({ pattern: "**/*.json", base: "./src/content/games" }),
-	schema: gamesSchema,
-});
-
 type ChangelogData = {
 	version: string;
 	date: Date;
@@ -528,7 +463,6 @@ export const collections: {
 	notebooks: typeof notebooksCollection;
 	routines: typeof routinesCollection;
 	album: typeof albumCollection;
-	games: typeof gamesCollection;
 	changelog: typeof changelogCollection;
 } = {
 	dynamic: dynamicCollection,
@@ -541,6 +475,5 @@ export const collections: {
 	notebooks: notebooksCollection,
 	routines: routinesCollection,
 	album: albumCollection,
-	games: gamesCollection,
 	changelog: changelogCollection,
 };

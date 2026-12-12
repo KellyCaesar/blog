@@ -1,6 +1,7 @@
 // 相册元信息（用户在配置文件中填写）
 export type GalleryAlbum = {
 	id: string; // URL slug + 目录名，如 "japan-2025"
+	draft?: boolean; // 草稿相册保留配置和媒体，不生成公开入口或详情页
 	name: string; // 相册名称
 	description?: string; // 相册描述
 	date?: string; // 日期

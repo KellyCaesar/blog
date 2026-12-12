@@ -1,20 +1,20 @@
 // 页面级交互模块的全局初始化
 //
 // Swup 导航后新页面 HTML 中的 is:inline 脚本不会执行（SwupScriptsPlugin 在
-// 本项目环境下未生效），导致 mg-tabs / games-tabs / music-cards 等页面内
+// 本项目环境下未生效），导致 mg-tabs / music-cards 等页面内
 // tab 交互在从其他页面导航过来时点击无响应。
 //
 // 因此所有页面级 tab 初始化统一注册在全局模块脚本（Layout.astro）中，
 // 通过 astro:page-load / swup:contentReplaced / DOMContentLoaded 事件
 // 在每次页面切换后执行，与新页面的 DOM 根节点（#swup-container）绑定。
 
-// 统一 meting 解析逻辑在 src/utils/music-source.ts(纯函数模块),
-// 本文件只保留页面绑定 / 高亮 / 缓存等 DOM 交互部分
-import { resolveMusicPlaylist } from "./music-source";
 import type {
 	MusicSourceData as MusicData,
 	MusicSourceTrack as MusicTrack,
 } from "./music-source";
+// 统一 meting 解析逻辑在 src/utils/music-source.ts(纯函数模块),
+// 本文件只保留页面绑定 / 高亮 / 缓存等 DOM 交互部分
+import { resolveMusicPlaylist } from "./music-source";
 
 type MusicManager = {
 	setPlaylist: (playlist: MusicTrack[]) => void;
@@ -38,7 +38,7 @@ const TAB_INACTIVE_CLASSES = [
 	"hover:text-[var(--deep-text)]",
 	"hover:bg-[var(--btn-card-bg-hover)]",
 ];
-// 防重复绑定：mg-tab / games-tab 通过 clone 去重，无全局状态；
+// 防重复绑定：mg-tab 通过 clone 去重，无全局状态；
 // music manager 的事件监听需要全局标记避免累积
 let musicListenersAttached = false;
 
@@ -87,32 +87,6 @@ function initMgTabs(root: HTMLElement): void {
 	});
 }
 
-function initGamesTabs(root: HTMLElement): void {
-	const tabButtons = root.querySelectorAll<HTMLElement>(".games-tab");
-	if (tabButtons.length === 0) return;
-	const sections = root.querySelectorAll<HTMLElement>(".games-section");
-
-	tabButtons.forEach((btn) => {
-		const clone = btn.cloneNode(true) as HTMLElement;
-		btn.parentNode?.replaceChild(clone, btn);
-	});
-
-	root.querySelectorAll<HTMLElement>(".games-tab").forEach((btn) => {
-		btn.addEventListener("click", () => {
-			const target = btn.dataset.tab;
-			root.querySelectorAll<HTMLElement>(".games-tab").forEach((b) => {
-				b.classList.remove(...TAB_ACTIVE_CLASSES);
-				b.classList.add(...TAB_INACTIVE_CLASSES);
-			});
-			btn.classList.remove(...TAB_INACTIVE_CLASSES);
-			btn.classList.add(...TAB_ACTIVE_CLASSES);
-			sections.forEach((section) => {
-				section.classList.toggle("hidden", section.dataset.section !== target);
-			});
-		});
-	});
-}
-
 // ============ 音乐卡片（影视和音乐页） ============
 
 function getMgr(): MusicManager | undefined {
@@ -123,7 +97,9 @@ function getMgr(): MusicManager | undefined {
 function clearPlayingUI(): void {
 	document
 		.querySelectorAll<HTMLElement>(".music-card.playing, .mg-track.playing")
-		.forEach((el) => el.classList.remove("playing"));
+		.forEach((el) => {
+			el.classList.remove("playing");
+		});
 }
 
 // 高亮当前播放:曲目行按歌单索引匹配(data-track-index),防重名误亮;
@@ -341,13 +317,11 @@ export function initPageTabs(): void {
 	if (!root) return;
 
 	const hasMgTabs = root.querySelector(".mg-tab") !== null;
-	const hasGamesTabs = root.querySelector(".games-tab") !== null;
 	const hasMusic = root.querySelector(".music-card") !== null;
 	const hasDetailTracklist =
 		root.querySelector(".mg-track[data-track-index]") !== null;
 
 	if (hasMgTabs) initMgTabs(root);
-	if (hasGamesTabs) initGamesTabs(root);
 	if (hasMusic) {
 		const data = getMusicData(root);
 		if (data) {

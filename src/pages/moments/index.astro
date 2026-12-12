@@ -4,7 +4,9 @@ import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
 import LifeNavTabs from "@/components/pages/life/LifeNavTabs.astro";
-import { galleryConfig, profileConfig, siteConfig } from "@/config";
+import { profileConfig, siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { formatDynamicDate } from "@/utils/date-utils";
 import {
@@ -12,6 +14,7 @@ import {
 	dynamicPlainText,
 	dynamicSlug,
 } from "@/utils/dynamic-utils";
+import { getPublishedAlbums } from "@/utils/gallery-utils";
 import { url } from "@/utils/url-utils";
 
 if (!siteConfig.pages.moments) return Astro.redirect("/404/");
@@ -22,7 +25,10 @@ const sortedDynamics = dynamics.sort(
 );
 const latestDynamics = sortedDynamics.slice(0, 3);
 
-const albums = galleryConfig.albums.slice(0, 3);
+const albums = getPublishedAlbums();
+const notebookCount = (await getCollection("notebooks")).filter((entry) =>
+	/\/_index(?:\.(?:md|json))?$/.test(entry.id.replace(/\\/g, "/")),
+).length;
 
 const navItems = [
 	{
@@ -52,17 +58,26 @@ const navItems = [
 		count: 0,
 		enabled: siteConfig.pages.guestbook,
 	},
+	{
+		name: i18n(I18nKey.notebooks),
+		description: "成长日记与学习记录",
+		url: "/moments/notebooks/",
+		icon: "material-symbols:menu-book-outline",
+		color: "#087653",
+		count: notebookCount,
+		enabled: siteConfig.pages.notebooks,
+	},
 ].filter((item) => item.enabled);
 ---
 
-<MainGridLayout showDefaultHeading={false} title="动态" description="生活动态、相册与留言板">
+<MainGridLayout showDefaultHeading={false} title={i18n(I18nKey.lifeOverview)} description="动态、相册、笔记本与留言板">
 	<LifeNavTabs mode="moments" />
 
 	<div class="moments-overview flex w-full flex-col gap-6">
-		<PageHeader title="动态" eyebrow="LIFE" indexTitle description="记录生活中的点点滴滴，分享瞬间与回忆。" />
+		<PageHeader title={i18n(I18nKey.lifeOverview)} eyebrow="LIFE" description="记录生活中的点点滴滴，分享瞬间与回忆。" />
 
 		<!-- 子模块入口 -->
-		<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+		<section class="grid grid-cols-2 xl:grid-cols-4 gap-4">
 			{navItems.map((item) => (
 				<a
 					href={url(item.url)}
@@ -86,6 +101,9 @@ const navItems = [
 		</section>
 
 		<!-- 最新动态 -->
+		{sortedDynamics.length === 0 && albums.length === 0 && notebookCount === 0 && (
+			<p class="card-base p-6 text-[var(--content-meta)]" role="status">{i18n(I18nKey.lifeEmpty)}</p>
+		)}
 		{latestDynamics.length > 0 && (
 			<section class="card-base rounded-[var(--radius-large)] p-6">
 				<div class="flex items-center justify-between mb-4">

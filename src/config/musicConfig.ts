@@ -4,6 +4,7 @@ import type { MusicPlayerConfig } from "../types/musicConfig";
 export const musicPlayerConfig: MusicPlayerConfig = {
 	// 是否在导航栏显示音乐播放器入口
 	showInNavbar: true,
+	showOnHomepage: true,
 
 	// 是否在侧边栏显示音乐播放器组件
 	showInSidebar: false,
@@ -19,6 +20,9 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 
 	// 是否显启用歌词
 	showLyrics: true,
+
+	// 是否启用底部悬浮歌词（桌面端为三行歌词，移动端为一行歌词，播放时显示允许手动关闭，重新播放后会再次展示）
+	showFloatingLyrics: true,
 
 	// Meting API 配置
 	meting: {

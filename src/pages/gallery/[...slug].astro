@@ -1,8 +1,8 @@
 ---
-import { galleryConfig } from "@/config";
+import { getPublishedAlbums } from "@/utils/gallery-utils";
 
 export function getStaticPaths() {
-	return galleryConfig.albums.map((album) => ({
+	return getPublishedAlbums().map((album) => ({
 		params: { slug: album.id },
 	}));
 }

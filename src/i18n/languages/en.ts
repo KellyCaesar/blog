@@ -74,6 +74,8 @@ export const en: Translation = {
 	[Key.musicCover]: "Cover",
 	[Key.musicNoCover]: "No cover available",
 	[Key.musicAudioPlayer]: "Audio Player",
+	[Key.musicFloatingLyrics]: "Floating Lyrics",
+	[Key.musicCloseFloatingLyrics]: "Close floating lyrics",
 
 	// Announcement
 	[Key.announcement]: "Announcement",
@@ -148,9 +150,6 @@ export const en: Translation = {
 	[Key.bangumiFilterWish]: "Wish",
 	[Key.bangumiFilterOnHold]: "On Hold",
 	[Key.bangumiFilterDropped]: "Dropped",
-	[Key.bangumiFilterGamePlayed]: "Played",
-	[Key.bangumiFilterGamePlaying]: "Playing",
-	[Key.bangumiFilterGameWish]: "Wish to Play",
 	[Key.bangumiFilterBookRead]: "Read",
 	[Key.bangumiFilterBookReading]: "Reading",
 	[Key.bangumiFilterBookWish]: "Wish to Read",
@@ -162,9 +161,6 @@ export const en: Translation = {
 	[Key.bangumiStatusWatching]: "Watching",
 	[Key.bangumiStatusOnHold]: "On Hold",
 	[Key.bangumiStatusDropped]: "Dropped",
-	[Key.bangumiStatusGameWish]: "Wish to Play",
-	[Key.bangumiStatusGamePlayed]: "Played",
-	[Key.bangumiStatusGamePlaying]: "Playing",
 	[Key.bangumiStatusBookWish]: "Wish to Read",
 	[Key.bangumiStatusBookRead]: "Read",
 	[Key.bangumiStatusBookReading]: "Reading",
@@ -194,45 +190,12 @@ export const en: Translation = {
 	[Key.bangumiCategoryBook]: "Book",
 	[Key.bangumiCategoryAnime]: "Anime",
 	[Key.bangumiCategoryMusic]: "Music",
-	[Key.bangumiCategoryGame]: "Game",
 	[Key.bangumiCategoryReal]: "Real",
 
 	// Bangumi Data Update
 	[Key.bangumiLastUpdated]: "Data updated on",
 	[Key.bangumiUpdatedAt]: "Build time",
 	[Key.bangumiDataStatic]: "Static data",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "My visual novel list from VNDB",
-	[Key.vndbFilterAll]: "All",
-	[Key.vndbFilterVoted]: "Voted",
-	[Key.vndbFilterUnvoted]: "Unvoted",
-	[Key.vndbFilterNotes]: "With notes",
-	[Key.vndbStatusWishlist]: "Wishlist",
-	[Key.vndbStatusPlaying]: "Playing",
-	[Key.vndbStatusFinished]: "Finished",
-	[Key.vndbStatusStalled]: "Stalled",
-	[Key.vndbStatusDropped]: "Dropped",
-	[Key.vndbStatusUnknown]: "Unknown",
-	[Key.vndbNoData]: "No Data",
-	[Key.vndbNoDataDescription]: "No items in this category",
-	[Key.vndbEmpty]: "No Data",
-	[Key.vndbEmptyReason]:
-		"Possible reasons: user ID does not exist, list is private, network issue, or API limit",
-	[Key.vndbFetchError]: "VNDB Data Fetch Failed",
-	[Key.vndbFetchErrorDesc]:
-		"Failed to fetch data from VNDB API during build. This page is temporarily unavailable.",
-	[Key.vndbNotConfigured]: "VNDB User ID Not Configured",
-	[Key.vndbNotConfiguredDesc]:
-		"Please configure your VNDB user ID in src/config/siteConfig.ts",
-	[Key.vndbLastUpdated]: "Data updated on",
-	[Key.vndbVotes]: "votes",
-	[Key.vndbLengthVeryShort]: "Very short",
-	[Key.vndbLengthShort]: "Short",
-	[Key.vndbLengthMedium]: "Medium",
-	[Key.vndbLengthLong]: "Long",
-	[Key.vndbLengthVeryLong]: "Very long",
 
 	// Anime Tracking - Bilibili
 
@@ -275,23 +238,10 @@ export const en: Translation = {
 	[Key.moviesGamesTabTV]: "TV Shows",
 	[Key.moviesGamesTabAnime]: "Anime",
 	[Key.moviesGamesTabDocumentary]: "Documentaries",
-	[Key.moviesGamesTabGame]: "Games",
 	[Key.moviesGamesTabMusic]: "Music",
 	[Key.moviesGamesNoData]: "No content yet",
 	[Key.moviesGamesDoubanRating]: "Douban Rating",
 	[Key.moviesGamesTracklist]: "Tracklist",
-
-	// Games Page (platform game library)
-	[Key.games]: "Games",
-	[Key.gamesTitle]: "My Game Library",
-	[Key.gamesSubtitle]:
-		"Games I've played across platforms, with playtime and achievement progress.",
-	[Key.gamesTabAll]: "All",
-	[Key.gamesPlaytime]: "Playtime",
-	[Key.gamesLastPlayed]: "Last played",
-	[Key.gamesAchievements]: "Achievements",
-	[Key.gamesNoData]: "No game data yet",
-	[Key.gamesStoreLink]: "Store link",
 
 	// Music Page
 	[Key.musicPage]: "Music",
@@ -473,6 +423,12 @@ export const en: Translation = {
 	[Key.homeFeatured]: "This Issue",
 	[Key.homeRecentDynamic]: "Latest Updates",
 	[Key.homePortalIndex]: "Life Index",
+	[Key.lifeOverview]: "Life",
+	[Key.notebooks]: "Notebooks",
+	[Key.guestbookUnavailable]:
+		"The guestbook is not open yet. You can contact me by email.",
+	[Key.emailContact]: "Contact by email",
+	[Key.lifeEmpty]: "No life updates yet. More will follow.",
 	[Key.homeRandomPost]: "Surprise Me",
 	[Key.homeAllPosts]: "All Posts",
 	[Key.homeViewAll]: "View all",

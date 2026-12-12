@@ -1,6 +1,9 @@
 ---
+// @ts-nocheck
 import { Icon } from "astro-icon/components";
 import { siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import { url } from "@/utils/url-utils";
 
 interface Props {
@@ -12,9 +15,21 @@ const { mode } = Astro.props;
 const modes = {
 	moments: {
 		homeHref: "/moments/",
-		homeLabel: "动态",
+		homeLabel: i18n(I18nKey.lifeOverview),
 		homeIcon: "material-symbols:local-cafe" as const,
 		items: [
+			{
+				label: i18n(I18nKey.notebooks),
+				href: "/moments/notebooks/",
+				icon: "material-symbols:menu-book-outline" as const,
+				pageKey: "notebooks" as const,
+			},
+			{
+				label: i18n(I18nKey.guestbook),
+				href: "/moments/guestbook/",
+				icon: "material-symbols:chat" as const,
+				pageKey: "guestbook" as const,
+			},
 			{
 				label: "动态",
 				href: "/dynamic/",
@@ -26,12 +41,6 @@ const modes = {
 				href: "/moments/gallery/",
 				icon: "material-symbols:photo-library-outline-rounded" as const,
 				pageKey: "gallery" as const,
-			},
-			{
-				label: "VNDB",
-				href: "/vndb/",
-				icon: "material-symbols:movie" as const,
-				pageKey: "vndb" as const,
 			},
 			{
 				label: "书签导航",
@@ -62,12 +71,6 @@ const modes = {
 				href: "/TV-albums/",
 				icon: "material-symbols:movie" as const,
 				pageKey: "moviesGames" as const,
-			},
-			{
-				label: "游戏",
-				href: "/games/",
-				icon: "material-symbols:sports-esports" as const,
-				pageKey: "games" as const,
 			},
 			{
 				label: "音乐",
@@ -253,7 +256,6 @@ const navItems = config.items.filter((item) => {
 </style>
 
 <script>
-	// @ts-nocheck
 	document.addEventListener("DOMContentLoaded", initNavTabs);
 	document.addEventListener("astro:page-load", initNavTabs);
 	document.addEventListener("swup:contentReplaced", initNavTabs);

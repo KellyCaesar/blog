@@ -1,8 +1,7 @@
 # build output
 dist/
-
-# generated vndb covers
-public/vndb-covers/
+playwright-report/
+test-results/
 
 # 构建时下载的字体源文件（体积大，由 scripts/fetch-fonts.ts 按需拉取，不进仓库）
 public/assets/fonts/*.download
@@ -66,6 +65,7 @@ admin/backups/
 .codex*
 .claude
 .mimocode
+.workbuddy
 
 src/content/posts/Sample/
 src/content/example/

@@ -4,6 +4,7 @@ import { getSortedPosts } from "@utils/content-utils";
 import { url } from "@utils/url-utils";
 import type { APIRoute } from "astro";
 import { siteConfig } from "@/config";
+import { isPagePathEnabled } from "@/utils/page-registry";
 
 export const prerender = true;
 
@@ -58,12 +59,6 @@ const KEY_PAGES: KeyPage[] = [
 		pageKey: "moviesGames",
 	},
 	{
-		labelKey: I18nKey.games,
-		path: "/games/",
-		descKey: I18nKey.gamesSubtitle,
-		pageKey: "games",
-	},
-	{
 		labelKey: I18nKey.changelog,
 		path: "/changelog/",
 		descKey: I18nKey.changelogSubtitle,
@@ -94,12 +89,6 @@ const KEY_PAGES: KeyPage[] = [
 		pageKey: "bangumi",
 	},
 	{
-		labelKey: I18nKey.vndb,
-		path: "/vndb/",
-		descKey: I18nKey.vndbSubtitle,
-		pageKey: "vndb",
-	},
-	{
 		labelKey: I18nKey.sponsor,
 		path: "/sponsor/",
 		descKey: I18nKey.sponsorDescription,
@@ -111,8 +100,8 @@ export const GET: APIRoute = async ({ site }) => {
 	const base = site ?? new URL(siteConfig.site_url);
 	const abs = (path: string) => new URL(url(path), base).href;
 
-	const enabledPages = KEY_PAGES.filter(
-		(pageEntry) => !pageEntry.pageKey || siteConfig.pages[pageEntry.pageKey],
+	const enabledPages = KEY_PAGES.filter((pageEntry) =>
+		isPagePathEnabled(pageEntry.path),
 	);
 	const posts = await getSortedPosts();
 	const recentPosts = posts.slice(0, RECENT_POSTS_COUNT);

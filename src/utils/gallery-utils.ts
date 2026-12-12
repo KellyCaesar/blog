@@ -1,7 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
+import { galleryConfig } from "@/config";
 import type { GalleryAlbum } from "@/types/config";
 import { url } from "@/utils/url-utils";
+
+/** 列表、聚合页与兼容路由共享公开相册边界。 */
+export function getPublishedAlbums(): GalleryAlbum[] {
+	return galleryConfig.albums.filter((album) => !album.draft);
+}
 
 function withBase(assetPath: string): string {
 	if (!assetPath) return "";

@@ -4,20 +4,23 @@ import HomeDynamics from "@/components/home/HomeDynamics.astro";
 import HomeFeatured from "@/components/home/HomeFeatured.astro";
 import HomeHero from "@/components/home/HomeHero.astro";
 import HomeMasthead from "@/components/home/HomeMasthead.astro";
+import HomeMusic from "@/components/home/HomeMusic.astro";
+import HomePlatformActivity from "@/components/home/HomePlatformActivity.astro";
 import HomeNow from "@/components/home/HomeNow.astro";
 import HomePortals from "@/components/home/HomePortals.astro";
 import { siteConfig } from "@/config";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/home-bento.css";
 import { getHomeData } from "@/utils/home-utils";
 
 /**
  * 芭乐通信 · 个人主页
  *
- * 首页只负责「精选与导览」：刊头 → 人物封面 → 本期主稿 → 此刻 → 最近动态 → 生活索引 → 数据页脚。
+ * 刊头和人物封面之后，用卡片网格展示本期内容与近况。
  * 完整文章列表已迁到 /posts/。
  *
  * 所有数据由 getHomeData() 一次性算好，子组件不各自读取内容集合；
- * 空模块（未配置或页面关闭）自动隐藏，不用演示数据填充。
+ * 空主稿和动态模块自动隐藏；已开启的栏目保留入口，不用演示数据填充。
  * WebSite + Person 的 JSON-LD 由 Layout.astro 在首页统一注入，这里不再重复。
  */
 const home = await getHomeData();
@@ -31,9 +34,15 @@ const home = await getHomeData();
   <div class="ed-home">
     <HomeMasthead editionLabel={home.editionLabel} issueNumber={home.issue.number} />
     <HomeHero randomPool={home.randomPool} hasPublicPosts={home.hasPublicPosts} />
-    <HomeFeatured featured={home.featured} secondary={home.secondary} />
-    <HomeNow now={home.now} />
+    <div class="ed-home-bento">
+      <HomeFeatured featured={home.featured} secondary={home.secondary} />
+      <div class="ed-home-bento__aside">
+        <HomeMusic />
+        <HomeNow now={home.now} />
+      </div>
+    </div>
     <HomeDynamics dynamics={home.dynamics} />
+    <HomePlatformActivity cards={home.platforms} />
     <HomePortals portals={home.portals} />
     <HomeColophon stats={home.stats} />
   </div>

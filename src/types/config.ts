@@ -24,7 +24,6 @@ export type {
 export type { FontSelectionConfig } from "./fontConfig";
 export type { FriendLink, FriendsPageConfig } from "./friendsConfig";
 export type { GalleryAlbum, GalleryConfig } from "./galleryConfig";
-export type { GamePlatformId, GamesConfig } from "./gamesConfig";
 export type {
 	HomeConfig,
 	HomeNowItem,

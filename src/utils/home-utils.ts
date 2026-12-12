@@ -6,6 +6,7 @@ import { i18n } from "@/i18n/translation";
 import type { HomeNowItem, HomePortalKey } from "@/types/config";
 import { getSortedPosts, getSortedPostsList } from "./content-utils";
 import { dynamicPlainText, sortDynamics } from "./dynamic-utils";
+import { getHomePlatformActivity, type PlatformActivityCard } from "./platform-activity";
 import { getPublicContentState } from "./public-content";
 import {
 	getLatestActivityDate,
@@ -93,6 +94,8 @@ export type HomeData = {
 	now: HomeNowItem[];
 	/** 最近动态 */
 	dynamics: HomeDynamicItem[];
+	/** 首页平台动态 */
+	platforms: PlatformActivityCard[];
 	/** 生活索引入口 */
 	portals: HomePortal[];
 	/** 站点数据，showStats 为 false 时为 null */
@@ -124,12 +127,6 @@ const PORTAL_DEFAULTS: Record<
 		icon: "material-symbols:movie",
 		href: "/TV-albums/",
 	},
-	games: {
-		title: i18n(I18nKey.games),
-		description: i18n(I18nKey.gamesSubtitle),
-		icon: "material-symbols:sports-esports",
-		href: "/games/",
-	},
 	booknav: {
 		title: i18n(I18nKey.booknav),
 		description: i18n(I18nKey.booknavDescription),
@@ -157,7 +154,7 @@ const PORTAL_DEFAULTS: Record<
 	notebooks: {
 		// 笔记本 / 足迹 / 规划暂无 i18n 键，默认不在 portalOrder 中；
 		// 需要展示时用 homeConfig.portals 覆盖文案即可（与 LifeStats 等组件保持同一种中文兜底写法）
-		title: "笔记本",
+		title: i18n(I18nKey.notebooks),
 		description: "",
 		icon: "material-symbols:book-outline",
 		href: "/moments/notebooks/",
@@ -401,6 +398,7 @@ export async function getHomeData(): Promise<HomeData> {
 		secondary,
 		now: nowItems,
 		dynamics,
+		platforms: getHomePlatformActivity(),
 		portals,
 		stats,
 		randomPool,

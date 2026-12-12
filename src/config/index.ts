@@ -37,8 +37,6 @@ export type {
 	FriendsPageConfig,
 	GalleryAlbum,
 	GalleryConfig,
-	GamePlatformId,
-	GamesConfig,
 	HomeConfig,
 	HomeNowItem,
 	HomePortalKey,
@@ -94,7 +92,6 @@ export { expressiveCodeConfig } from "./expressiveCodeConfig"; // 代码高亮�
 export { fontConfig, fontsList } from "./fontConfig"; // 字体配置
 export { friendsPageConfig, getEnabledFriends } from "./friendsConfig"; // 友链配置
 export { galleryConfig } from "./galleryConfig"; // 相册配置
-export { gamesConfig } from "./gamesConfig"; // 游戏页配置
 export { homeConfig } from "./homeConfig"; // 个人主页（芭乐通信）配置
 export { licenseConfig } from "./licenseConfig"; // 许可证配置
 // 组件配置

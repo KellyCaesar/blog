@@ -34,21 +34,10 @@ const STATUS_MAP: Record<number, string> = {
 	5: "dropped",
 };
 
-const isGame = $derived(sectionId === "game");
 const isBook = $derived(sectionId === "book");
 const isMusic = $derived(sectionId === "music");
 
 function getFilterLabel(type: "collect" | "doing" | "wish"): string {
-	if (isGame) {
-		switch (type) {
-			case "collect":
-				return i18n(I18nKey.bangumiFilterGamePlayed);
-			case "doing":
-				return i18n(I18nKey.bangumiFilterGamePlaying);
-			case "wish":
-				return i18n(I18nKey.bangumiFilterGameWish);
-		}
-	}
 	if (isBook) {
 		switch (type) {
 			case "collect":

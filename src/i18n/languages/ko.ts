@@ -74,6 +74,8 @@ export const ko: Translation = {
 	[Key.musicCover]: "커버",
 	[Key.musicNoCover]: "커버 이미지 없음",
 	[Key.musicAudioPlayer]: "오디오 플레이어",
+	[Key.musicFloatingLyrics]: "플로팅 가사",
+	[Key.musicCloseFloatingLyrics]: "플로팅 가사 닫기",
 
 	// Announcement
 	[Key.announcement]: "공지사항",
@@ -147,9 +149,6 @@ export const ko: Translation = {
 	[Key.bangumiFilterWish]: "보고 싶음",
 	[Key.bangumiFilterOnHold]: "보류",
 	[Key.bangumiFilterDropped]: "중단",
-	[Key.bangumiFilterGamePlayed]: "플레이 완료",
-	[Key.bangumiFilterGamePlaying]: "플레이 중",
-	[Key.bangumiFilterGameWish]: "플레이하고 싶음",
 	[Key.bangumiFilterBookRead]: "읽음",
 	[Key.bangumiFilterBookReading]: "읽는 중",
 	[Key.bangumiFilterBookWish]: "읽고 싶음",
@@ -161,9 +160,6 @@ export const ko: Translation = {
 	[Key.bangumiStatusWatching]: "시청 중",
 	[Key.bangumiStatusOnHold]: "보류",
 	[Key.bangumiStatusDropped]: "중단",
-	[Key.bangumiStatusGameWish]: "플레이하고 싶음",
-	[Key.bangumiStatusGamePlayed]: "플레이 완료",
-	[Key.bangumiStatusGamePlaying]: "플레이 중",
 	[Key.bangumiStatusBookWish]: "읽고 싶음",
 	[Key.bangumiStatusBookRead]: "읽음",
 	[Key.bangumiStatusBookReading]: "읽는 중",
@@ -193,45 +189,12 @@ export const ko: Translation = {
 	[Key.bangumiCategoryBook]: "책",
 	[Key.bangumiCategoryAnime]: "애니메이션",
 	[Key.bangumiCategoryMusic]: "음악",
-	[Key.bangumiCategoryGame]: "게임",
 	[Key.bangumiCategoryReal]: "실사",
 
 	// Bangumi Data Update
 	[Key.bangumiLastUpdated]: "데이터 업데이트 날짜",
 	[Key.bangumiUpdatedAt]: "빌드 시각",
 	[Key.bangumiDataStatic]: "정적 데이터",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "내 VNDB 비주얼 노벨 목록",
-	[Key.vndbFilterAll]: "전체",
-	[Key.vndbFilterVoted]: "평가함",
-	[Key.vndbFilterUnvoted]: "미평가",
-	[Key.vndbFilterNotes]: "메모 있음",
-	[Key.vndbStatusWishlist]: "플레이하고 싶음",
-	[Key.vndbStatusPlaying]: "플레이 중",
-	[Key.vndbStatusFinished]: "플레이 완료",
-	[Key.vndbStatusStalled]: "보류",
-	[Key.vndbStatusDropped]: "중단",
-	[Key.vndbStatusUnknown]: "알 수 없음",
-	[Key.vndbNoData]: "데이터 없음",
-	[Key.vndbNoDataDescription]: "이 카테고리에는 항목이 없습니다",
-	[Key.vndbEmpty]: "데이터 없음",
-	[Key.vndbEmptyReason]:
-		"가능한 원인: 사용자 ID가 존재하지 않음, 목록이 비공개, 네트워크 연결 문제, 또는 API 호출 제한",
-	[Key.vndbFetchError]: "VNDB 데이터 가져오기 실패",
-	[Key.vndbFetchErrorDesc]:
-		"빌드 중 VNDB API에서 데이터를 가져오지 못했습니다. 이 페이지는 일시적으로 사용할 수 없습니다.",
-	[Key.vndbNotConfigured]: "VNDB 사용자 ID가 설정되지 않았습니다",
-	[Key.vndbNotConfiguredDesc]:
-		"src/config/siteConfig.ts에서 VNDB 사용자 ID를 설정하세요",
-	[Key.vndbLastUpdated]: "데이터 업데이트 날짜",
-	[Key.vndbVotes]: "표",
-	[Key.vndbLengthVeryShort]: "매우 짧음",
-	[Key.vndbLengthShort]: "짧음",
-	[Key.vndbLengthMedium]: "중간",
-	[Key.vndbLengthLong]: "김",
-	[Key.vndbLengthVeryLong]: "매우 김",
 
 	// Anime Tracking - Bilibili
 
@@ -398,6 +361,12 @@ export const ko: Translation = {
 	[Key.homeFeatured]: "이번 호",
 	[Key.homeRecentDynamic]: "최근 소식",
 	[Key.homePortalIndex]: "생활 색인",
+	[Key.lifeOverview]: "일상",
+	[Key.notebooks]: "노트",
+	[Key.guestbookUnavailable]:
+		"방명록은 아직 열리지 않았습니다. 이메일로 연락해 주세요.",
+	[Key.emailContact]: "이메일로 연락",
+	[Key.lifeEmpty]: "아직 일상 기록이 없습니다. 차근차근 추가할 예정입니다.",
 	[Key.homeRandomPost]: "아무거나 보기",
 	[Key.homeAllPosts]: "전체 글",
 	[Key.homeViewAll]: "전체 보기",
@@ -501,7 +470,6 @@ export const ko: Translation = {
 	[Key.bookshelfRead]: "已读",
 	[Key.bookshelfWantRead]: "想读",
 	[Key.booksNoData]: "暂无书籍",
-	// 影视与游戏页面
 	[Key.moviesGames]: "影视与游戏",
 	[Key.moviesGamesTitle]: "影视与游戏",
 	[Key.moviesGamesSubtitle]: "影视、音乐与游戏记录",
@@ -510,7 +478,6 @@ export const ko: Translation = {
 	[Key.moviesGamesTabTV]: "剧集",
 	[Key.moviesGamesTabAnime]: "动漫",
 	[Key.moviesGamesTabDocumentary]: "纪录片",
-	[Key.moviesGamesTabGame]: "游戏",
 	[Key.moviesGamesTabMusic]: "音乐",
 	[Key.moviesGamesNoData]: "暂无条目",
 	[Key.moviesGamesDoubanRating]: "두반 평점",
@@ -530,16 +497,6 @@ export const ko: Translation = {
 	[Key.musicGenreIndieAlt]: "独立另类",
 	[Key.musicGenreLatinWorld]: "拉丁世界音乐",
 	[Key.musicGenreSoundtrack]: "原声带",
-	// 游戏页面
-	[Key.games]: "游戏",
-	[Key.gamesTitle]: "游戏库",
-	[Key.gamesSubtitle]: "按平台记录的游戏",
-	[Key.gamesTabAll]: "全部",
-	[Key.gamesPlaytime]: "游玩时长",
-	[Key.gamesLastPlayed]: "最近游玩",
-	[Key.gamesAchievements]: "成就",
-	[Key.gamesStoreLink]: "商店链接",
-	[Key.gamesNoData]: "暂无游戏",
 	// 更新日志
 	[Key.changelog]: "更新日志",
 	[Key.changelogTitle]: "更新日志",

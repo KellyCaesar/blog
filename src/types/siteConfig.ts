@@ -36,7 +36,7 @@ export type SiteConfig = {
 	description?: string; // 网站描述，用于生成 <meta name="description">
 	keywords?: string[]; // 站点关键词，用于生成 <meta name="keywords">
 
-	lang: "en" | "zh_CN" | "zh_TW" | "ja" | "ru" | "ko";
+	lang: "en" | "zh_CN" | "zh_TW" | "ja" | "ru" | "ko" | "es";
 
 	themeColor: {
 		hue: number;
@@ -91,14 +91,12 @@ export type SiteConfig = {
 		sponsor: boolean; // 打赏页面开关
 		guestbook: boolean; // 留言板页面开关
 		bangumi: boolean;
-		vndb: boolean;
 		gallery: boolean; // 相册页面开关
 		dynamic: boolean; // 动态页面开关
 		projects: boolean; // 项目展示页开关
 		moments: boolean; // 动态页面开关
 		books: boolean; // 书架页面开关
 		moviesGames: boolean; // 影视和音乐页面开关
-		games: boolean; // 游戏页面开关（平台游戏库）
 		musicPage: boolean; // 音乐页面开关
 		changelog: boolean; // 更新日志页面开关
 		notebooks: boolean; // 笔记本页面开关
@@ -187,26 +185,14 @@ export type SiteConfig = {
 		mode?: "static" | "dynamic"; // 数据模式：static=构建时获取，dynamic=客户端实时获取
 		apiUrl?: string; // Bangumi API 地址
 		subjectBaseUrl?: string; // 条目详情页地址
-		categoryOrder?: ("anime" | "game" | "book" | "music" | "real")[]; // 条目类型排序顺序
+		categoryOrder?: ("anime" | "book" | "music" | "real")[]; // 条目类型排序顺序
 		// 各分类的显示启用状态，未设置时默认启用
 		categories?: {
 			book?: boolean;
 			anime?: boolean;
 			music?: boolean;
-			game?: boolean;
 			real?: boolean;
 		};
-		nsfw?: NsfwMode; // NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
-	};
-
-	// VNDB 配置
-	vndb?: {
-		userId?: string; // VNDB 用户 ID，例如 "u2"
-		mode?: "static" | "dynamic"; // 数据模式：static=构建时获取，dynamic=客户端实时获取
-		downloadCovers?: boolean; // 构建时下载并压缩 VNDB 封面到本地
-		apiUrl?: string; // VNDB API 地址
-		vnBaseUrl?: string; // VNDB 条目详情页地址，末尾需要带 /
-		apiToken?: string; // 私密列表访问令牌，仅 static 模式下使用
 		nsfw?: NsfwMode; // NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
 	};
 

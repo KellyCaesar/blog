@@ -74,6 +74,8 @@ export const ja: Translation = {
 	[Key.musicCover]: "カバー",
 	[Key.musicNoCover]: "カバーなし",
 	[Key.musicAudioPlayer]: "オーディオプレーヤー",
+	[Key.musicFloatingLyrics]: "フローティング歌詞",
+	[Key.musicCloseFloatingLyrics]: "フローティング歌詞を閉じる",
 
 	// お知らせ
 	[Key.announcement]: "お知らせ",
@@ -147,9 +149,6 @@ export const ja: Translation = {
 	[Key.bangumiFilterWish]: "見たい",
 	[Key.bangumiFilterOnHold]: "保留",
 	[Key.bangumiFilterDropped]: "中断",
-	[Key.bangumiFilterGamePlayed]: "プレイ済み",
-	[Key.bangumiFilterGamePlaying]: "プレイ中",
-	[Key.bangumiFilterGameWish]: "プレイしたい",
 	[Key.bangumiFilterBookRead]: "読んだ",
 	[Key.bangumiFilterBookReading]: "読んでいる",
 	[Key.bangumiFilterBookWish]: "読みたい",
@@ -161,9 +160,6 @@ export const ja: Translation = {
 	[Key.bangumiStatusWatching]: "視聴中",
 	[Key.bangumiStatusOnHold]: "保留",
 	[Key.bangumiStatusDropped]: "中断",
-	[Key.bangumiStatusGameWish]: "プレイしたい",
-	[Key.bangumiStatusGamePlayed]: "プレイ済み",
-	[Key.bangumiStatusGamePlaying]: "プレイ中",
 	[Key.bangumiStatusBookWish]: "読みたい",
 	[Key.bangumiStatusBookRead]: "読んだ",
 	[Key.bangumiStatusBookReading]: "読んでいる",
@@ -193,45 +189,12 @@ export const ja: Translation = {
 	[Key.bangumiCategoryBook]: "本",
 	[Key.bangumiCategoryAnime]: "アニメ",
 	[Key.bangumiCategoryMusic]: "音楽",
-	[Key.bangumiCategoryGame]: "ゲーム",
 	[Key.bangumiCategoryReal]: "実写",
 
 	// バングミデータ更新
 	[Key.bangumiLastUpdated]: "データ更新日",
 	[Key.bangumiUpdatedAt]: "ビルド時間",
 	[Key.bangumiDataStatic]: "静的データ",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "私のビジュアルノベルリスト",
-	[Key.vndbFilterAll]: "すべて",
-	[Key.vndbFilterVoted]: "評価済み",
-	[Key.vndbFilterUnvoted]: "未評価",
-	[Key.vndbFilterNotes]: "ノートあり",
-	[Key.vndbStatusWishlist]: "プレイしたい",
-	[Key.vndbStatusPlaying]: "プレイ中",
-	[Key.vndbStatusFinished]: "プレイ済み",
-	[Key.vndbStatusStalled]: "保留",
-	[Key.vndbStatusDropped]: "中断",
-	[Key.vndbStatusUnknown]: "不明",
-	[Key.vndbNoData]: "データなし",
-	[Key.vndbNoDataDescription]: "このカテゴリに項目がありません",
-	[Key.vndbEmpty]: "データなし",
-	[Key.vndbEmptyReason]:
-		"考えられる理由：ユーザーIDが存在しない、リストが非公開、ネットワーク接続の問題、またはAPI制限",
-	[Key.vndbFetchError]: "VNDB データ取得失敗",
-	[Key.vndbFetchErrorDesc]:
-		"ビルド時に VNDB API からのデータ取得に失敗しました。このページは一時的に利用できません。",
-	[Key.vndbNotConfigured]: "VNDB ユーザーIDが未設定です",
-	[Key.vndbNotConfiguredDesc]:
-		"src/config/siteConfig.ts で VNDB ユーザーIDを設定してください",
-	[Key.vndbLastUpdated]: "データ更新日",
-	[Key.vndbVotes]: "票",
-	[Key.vndbLengthVeryShort]: "非常に短い",
-	[Key.vndbLengthShort]: "短い",
-	[Key.vndbLengthMedium]: "中程度",
-	[Key.vndbLengthLong]: "長い",
-	[Key.vndbLengthVeryLong]: "非常に長い",
 
 	// 動態
 	[Key.moments]: "動態",
@@ -260,7 +223,6 @@ export const ja: Translation = {
 	[Key.bookshelfWantRead]: "読みたい",
 	[Key.booksNoData]: "本棚に本がありません",
 
-	// 映画・ゲームページ
 	// 映画・音楽ページ
 	[Key.moviesGames]: "映画・音楽",
 	[Key.moviesGamesTitle]: "映画・音楽",
@@ -270,23 +232,10 @@ export const ja: Translation = {
 	[Key.moviesGamesTabTV]: "ドラマ",
 	[Key.moviesGamesTabAnime]: "アニメ",
 	[Key.moviesGamesTabDocumentary]: "ドキュメンタリー",
-	[Key.moviesGamesTabGame]: "ゲーム",
 	[Key.moviesGamesTabMusic]: "音楽",
 	[Key.moviesGamesNoData]: "コンテンツがありません",
 	[Key.moviesGamesDoubanRating]: "豆瓣評価",
 	[Key.moviesGamesTracklist]: "収録曲",
-
-	// ゲームページ（プラットフォーム別ゲームライブラリ）
-	[Key.games]: "ゲーム",
-	[Key.gamesTitle]: "ゲームライブラリ",
-	[Key.gamesSubtitle]:
-		"各プラットフォームでプレイしたゲームと、プレイ時間・実績の記録。",
-	[Key.gamesTabAll]: "全て",
-	[Key.gamesPlaytime]: "プレイ時間",
-	[Key.gamesLastPlayed]: "最近プレイ",
-	[Key.gamesAchievements]: "実績",
-	[Key.gamesNoData]: "ゲームデータがありません",
-	[Key.gamesStoreLink]: "ストアリンク",
 
 	// 音楽ページ
 	[Key.musicPage]: "音楽",
@@ -466,6 +415,12 @@ export const ja: Translation = {
 	[Key.homeFeatured]: "今号の特集",
 	[Key.homeRecentDynamic]: "最近の投稿",
 	[Key.homePortalIndex]: "ライフ索引",
+	[Key.lifeOverview]: "暮らし",
+	[Key.notebooks]: "ノート",
+	[Key.guestbookUnavailable]:
+		"メッセージの受付はまだ始まっていません。メールでご連絡ください。",
+	[Key.emailContact]: "メールで連絡",
+	[Key.lifeEmpty]: "まだ暮らしの記録はありません。少しずつ追加していきます。",
 	[Key.homeRandomPost]: "おまかせ",
 	[Key.homeAllPosts]: "すべての記事",
 	[Key.homeViewAll]: "すべて見る",

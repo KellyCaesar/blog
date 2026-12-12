@@ -3,12 +3,16 @@ import PageHeader from "@/components/common/PageHeader.astro";
 import { Icon } from "astro-icon/components";
 import AlbumCard from "@/components/pages/gallery/AlbumCard.astro";
 import LifeNavTabs from "@/components/pages/life/LifeNavTabs.astro";
-import { galleryConfig, siteConfig } from "@/config";
+import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/pages/common.css";
-import { getAlbumCover, scanAlbumPhotos } from "@/utils/gallery-utils";
+import {
+	getAlbumCover,
+	getPublishedAlbums,
+	scanAlbumPhotos,
+} from "@/utils/gallery-utils";
 import "@/styles/pages/card-grid.css";
 
 // 检查页面是否启用
@@ -20,7 +24,7 @@ const title = i18n(I18nKey.gallery);
 const description = i18n(I18nKey.galleryDescription);
 
 // 构建相册数据（扫描照片、获取封面）
-const albums = galleryConfig.albums.map((album) => {
+const albums = getPublishedAlbums().map((album) => {
 	const photos = scanAlbumPhotos(album.id);
 	const cover = getAlbumCover(album, photos);
 	return { ...album, cover, photoCount: photos.length };
@@ -30,10 +34,10 @@ const albums = galleryConfig.albums.map((album) => {
 const allTags = [...new Set(albums.flatMap((a) => a.tags || []))].sort();
 ---
 
-<MainGridLayout showDefaultHeading={false} title={title} description={description}>
+<MainGridLayout title={title} description={description}>
   <LifeNavTabs mode="moments" />
   <div class="page-shell">
-    <PageHeader title={title} description={description} eyebrow="GALLERY" indexTitle count={albums.length} />
+    <PageHeader title={title} description={description} eyebrow="GALLERY" headingTag="h2" count={albums.length} />
 
       <!-- 搜索框 + 标签筛选 -->
       {albums.length > 0 && (

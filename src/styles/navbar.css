@@ -647,7 +647,6 @@ body.wallpaper-transparent #navbar > .navbar-shell,
 @media (max-width: 1023px) {
     .navbar-segments {
         justify-content: space-between;
-        gap: 0.25rem;
     }
 
     .navbar-seg {
@@ -662,30 +661,13 @@ body.wallpaper-transparent #navbar > .navbar-shell,
         left: auto;
     }
 
-    .navbar-seg--left {
-        min-width: 0;
-        flex-shrink: 1;
-    }
-
-    .navbar-brand {
-        min-width: 0;
-    }
-
     .navbar-brand__title {
         max-width: min(8rem, 30vw);
         text-overflow: ellipsis;
     }
 
-    .navbar-seg--right :is(#search-switch, #music-player-switch, #bg-player-toggle, #display-settings-switch, #scheme-switch, #nav-menu-switch) {
-        min-width: 44px;
-        min-height: 44px;
-    }
-}
-
-@media (max-width: 420px) {
-    .navbar-seg--right {
-        padding-inline: 0.125rem;
-        gap: 0;
+    .navbar-utility-control {
+        display: none;
     }
 }
 

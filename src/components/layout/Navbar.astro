@@ -68,7 +68,7 @@ const hasDisplaySettings =
 	showThemeColor || isWallpaperSwitchable || allowLayoutSwitch;
 
 // 解析导航栏链接（按 siteConfig.pages 过滤 + i18n 名称），桌面下拉与移动抽屉共用
-const links: NavBarLink[] = await resolveNavMenuLinks();
+const links: NavBarLink[] = resolveNavMenuLinks();
 
 // 处理导航栏 Logo 图片，image / url 类型支持亮暗色分别设置
 const logoConfig = siteConfig.navbar.logo;
@@ -221,7 +221,7 @@ const logoVariants = await Promise.all(
                     </div>
                 )}
                 {backgroundWallpaper.playerEnable && backgroundWallpaper.mode !== "none" && (
-                    <div class="navbar-utility-control hidden! md:flex!">
+                    <div class="navbar-utility-control hidden md:block">
                         <button
                             aria-label={i18n(I18nKey.videoPlay)}
 							class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90 flex"
@@ -403,6 +403,7 @@ function initSegmentedNavbar() {
         try {
             const target = new URL(href, window.location.origin);
             if (target.origin !== window.location.origin) return false;
+            if (target.hash) return target.pathname === window.location.pathname && target.hash === window.location.hash;
             const currentPath = normalizePath(window.location.pathname);
             const targetPath = normalizePath(target.pathname);
             return targetPath === "/"
@@ -513,6 +514,7 @@ function initSegmentedNavbar() {
         moveHighlight(nav?.querySelector<HTMLElement>(".nav-item-active") ?? null);
     }, { passive: true, signal });
     desktopQuery.addEventListener("change", updateCompactState, { signal });
+    window.addEventListener("hashchange", detectActiveItem, { signal });
     document.addEventListener("astro:page-load", () => {
         syncNavbarSearchVisibility(window.location.pathname);
         detectActiveItem();
