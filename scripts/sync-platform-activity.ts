@@ -3,9 +3,14 @@ import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import {
 	type PlatformActivityCache,
 	type PlatformActivityItem,
+	type PlatformActivitySnapshot,
 	platformActivityConfig,
 } from "../src/config/platformActivityConfig";
 import { getPlatformGithubUsername } from "../src/utils/platform-activity";
+import {
+	fetchSteamJson,
+	resolveSteamAccount,
+} from "../src/utils/steam-activity";
 
 const output = new URL(
 	"../src/constants/platform-activity.json",
@@ -78,32 +83,19 @@ async function fetchGithub(
 }
 
 async function fetchSteam(
-	account: string,
 	key: string,
+	id?: string,
 ): Promise<NonNullable<PlatformActivityCache["steam"]>> {
-	function endpoint(path: string, idKey: string): URL {
-		const result = new URL(path, "https://api.steampowered.com/");
-		result.search = new URLSearchParams({ key, [idKey]: account }).toString();
-		return result;
-	}
-	const [people, recent] = await Promise.all([
-		fetchJson<{ response: { players: { personastate: number }[] } }>(
-			endpoint("ISteamUser/GetPlayerSummaries/v2/", "steamids"),
-		),
-		fetchJson<{
-			response: {
-				games?: { appid: number; name: string; playtime_2weeks: number }[];
-				total_count?: number;
-			};
-		}>(endpoint("IPlayerService/GetRecentlyPlayedGames/v1/", "steamid")),
-	]);
-	const player = people.response.players[0];
-	if (!player) throw new Error("Steam profile unavailable");
+	const account = await resolveSteamAccount(key, id);
+	const recent = await fetchSteamJson<{
+		response: {
+			games?: { appid: number; name: string; playtime_2weeks: number }[];
+			total_count?: number;
+		};
+	}>("IPlayerService/GetRecentlyPlayedGames/v1/", key, { steamid: account });
 	const games = recent.response.games ?? [];
 	const hours = (minutes: number) => `${(minutes / 60).toFixed(1)} 小时`;
-	const metrics = [
-		{ label: "状态", value: player.personastate > 0 ? "在线" : "离线" },
-	];
+	const metrics: PlatformActivitySnapshot["metrics"] = [];
 	if (recent.response.total_count !== undefined) {
 		metrics.push({
 			label: "近两周游玩",
@@ -113,12 +105,16 @@ async function fetchSteam(
 	return {
 		account,
 		profileUrl: `https://steamcommunity.com/profiles/${encodeURIComponent(account)}/`,
+		vanity: /^\d{17}$/.test(id || platformActivityConfig.steam.id)
+			? undefined
+			: platformActivityConfig.steam.vanity,
 		updatedAt: new Date().toISOString(),
 		metrics,
 		items: games.slice(0, 6).map((game) => ({
 			title: game.name,
 			detail: hours(game.playtime_2weeks),
 			href: `https://store.steampowered.com/app/${game.appid}/`,
+			imageUrl: `https://cdn.cloudflare.steamstatic.com/steam/apps/${game.appid}/header.jpg`,
 		})),
 	};
 }
@@ -130,11 +126,13 @@ async function main(): Promise<void> {
 		.catch(() => ({}));
 	const githubAccount = getPlatformGithubUsername();
 	const steamId =
-		platformActivityConfig.steam.id.trim() || process.env.STEAM_ID?.trim();
+		process.env.STEAM_ID?.trim() || platformActivityConfig.steam.id.trim();
 	const steamKey = process.env.STEAM_API_KEY?.trim();
 	const [github, steam] = await Promise.allSettled([
 		githubAccount ? fetchGithub(githubAccount) : undefined,
-		steamId && steamKey ? fetchSteam(steamId, steamKey) : undefined,
+		steamKey && (steamId || platformActivityConfig.steam.vanity)
+			? fetchSteam(steamKey, steamId)
+			: undefined,
 	]);
 	const next: PlatformActivityCache = {};
 	if (github.status === "fulfilled" && github.value) next.github = github.value;
@@ -144,7 +142,12 @@ async function main(): Promise<void> {
 	)
 		next.github = previous.github;
 	if (steam.status === "fulfilled" && steam.value) next.steam = steam.value;
-	else if (previous.steam && (!steamId || previous.steam.account === steamId))
+	else if (
+		previous.steam &&
+		(steamId
+			? previous.steam.account === steamId
+			: previous.steam.vanity === platformActivityConfig.steam.vanity)
+	)
 		next.steam = previous.steam;
 	if (github.status === "rejected")
 		console.warn(
@@ -154,7 +157,7 @@ async function main(): Promise<void> {
 		console.warn(
 			"[PlatformActivity] Steam 同步失败，沿用同一账号的缓存（如有）。",
 		);
-	if (!steamId || !steamKey)
+	if ((!steamId && !platformActivityConfig.steam.vanity) || !steamKey)
 		console.log("[PlatformActivity] Steam 未配置同步凭据，跳过请求。");
 	if (JSON.stringify(previous) === JSON.stringify(next)) return;
 	const temp = new URL(`platform-activity.${randomUUID()}.tmp`, output);

@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import HomeSectionHeading from "@/components/home/HomeSectionHeading.astro";
-import HomeWakenStatus from "@/components/home/HomeWakenStatus.astro";
+import HomePlatformPresence from "@/components/home/HomePlatformPresence.astro";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import type { PlatformActivityCard } from "@/utils/platform-activity";
 
@@ -44,6 +44,7 @@ const { cards } = Astro.props;
 								</a>
 							)}
 						</header>
+						{(card.id === "waken" || card.id === "steam") && <HomePlatformPresence platform={card.id} />}
 						{card.metrics.length > 0 && (
 							<dl class="platform-metrics">
 								{card.metrics.slice(0, 2).map((metric) => (
@@ -51,18 +52,19 @@ const { cards } = Astro.props;
 								))}
 							</dl>
 						)}
-						{card.id === "waken" ? (
-							<HomeWakenStatus />
-						) : card.items.length > 0 ? (
+						{card.items.length > 0 ? (
 							<ul class="platform-items">
 								{card.items.slice(0, 2).map((item) => (
 									<li>
-										{item.href ? <a href={item.href}>{item.title}</a> : <span>{item.title}</span>}
+										{item.href ? <a class="platform-item-link" href={item.href}>
+											{item.imageUrl && <img src={item.imageUrl} alt="" width="64" height="30" loading="lazy" />}
+											<span>{item.title}</span>
+										</a> : <span>{item.title}</span>}
 										{item.detail && <small>{item.detail}</small>}
 									</li>
 								))}
 							</ul>
-						) : (
+						) : card.empty && (
 							<p class="platform-empty">{card.empty}</p>
 						)}
 						{(card.metrics.length > 2 || card.items.length > 2) && (
@@ -138,6 +140,8 @@ const { cards } = Astro.props;
 	.platform-items { margin: 0.7rem 0 0; padding: 0; list-style: none; }
 	.platform-items li { display: flex; justify-content: space-between; gap: 0.4rem 0.8rem; align-items: baseline; flex-wrap: wrap; padding-block: 0.38rem; font-size: 0.9rem; overflow-wrap: anywhere; }
 	.platform-items small { font-size: 0.78rem; color: var(--ed-ink-faint); }
+	.platform-item-link { display: inline-flex; gap: 0.5rem; align-items: center; min-width: 0; }
+	.platform-item-link img { width: 4rem; height: auto; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 0.25rem; }
 	.platform-items a:hover { text-decoration: underline; }
 	.platform-empty { margin: 1rem 0 0; color: var(--ed-ink-soft); font-size: 0.9rem; }
 	.platform-details, .platform-updated { margin-block-start: 0.7rem; }

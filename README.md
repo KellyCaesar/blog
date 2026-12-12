@@ -125,7 +125,7 @@ corepack pnpm dev
 
 ### 平台动态
 
-首页平台动态位于 `/#platform-activity`。GitHub 默认沿用个人资料的主页账号。Steam 通过 `STEAM_ID` 和 `STEAM_API_KEY` 在构建时读取近期公开活动，密钥由环境提供。构建写入 `src/constants/platform-activity.json`，同步失败时保留同一账号的上次成功数据。
+首页平台动态位于 `/#platform-activity`。GitHub 默认沿用个人资料的主页账号。Steam 默认关联 Kinley7，`STEAM_ID` 可提供 SteamID64 以直接查询。需在 Cloudflare 的构建环境和 Pages Functions 或 Workers 运行环境中配置 `STEAM_API_KEY`，构建时同步公开的近期游玩记录，`/api/steam-status` 实时提供公开在线状态。构建写入 `src/constants/platform-activity.json`，同步失败时保留同一账号的上次成功数据。
 
 Waken-wa 卡片显示公开的在线状态和当前活动。卡片在视口内时立即查询，此后每 30 秒刷新。通过 `src/config/platformActivityConfig.ts` 的 `waken.profileUrl` 指定 Waken-wa 站点。博客的 `/api/waken-status` 读取公开状态和正在进行的活动，向卡片提供应用名、设备类型、开始时间及可用的应用图标。查询失败时显示「暂时无法读取状态」。
 

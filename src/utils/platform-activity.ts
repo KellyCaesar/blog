@@ -40,11 +40,15 @@ export function getHomePlatformActivity(): PlatformActivityCard[] {
 		cache.github?.account.toLowerCase() === username.toLowerCase()
 			? cache.github
 			: undefined;
-	const expectedSteam = platformActivityConfig.steam.id.trim();
-	const steam =
-		!expectedSteam || cache.steam?.account === expectedSteam
-			? cache.steam
-			: undefined;
+	const expectedSteam =
+		process.env.STEAM_ID?.trim() || platformActivityConfig.steam.id.trim();
+	const steam = (
+		expectedSteam
+			? cache.steam?.account === expectedSteam
+			: cache.steam?.vanity === platformActivityConfig.steam.vanity
+	)
+		? cache.steam
+		: undefined;
 	const { waken, netease } = platformActivityConfig;
 	const localMusic: PlatformActivityItem[] =
 		musicPlayerConfig.mode === "local"
@@ -63,10 +67,12 @@ export function getHomePlatformActivity(): PlatformActivityCard[] {
 			empty: steam ? "暂无公开的近期游玩记录。" : "尚未同步 Steam 动态。",
 			profileUrl: expectedSteam
 				? `https://steamcommunity.com/profiles/${encodeURIComponent(expectedSteam)}/`
-				: "",
-			metrics: [],
+				: platformActivityConfig.steam.vanity
+					? `https://steamcommunity.com/id/${encodeURIComponent(platformActivityConfig.steam.vanity)}/`
+					: "",
 			items: [],
 			...steam,
+			metrics: (steam?.metrics ?? []).filter(({ label }) => label !== "状态"),
 		},
 		{
 			id: "waken",

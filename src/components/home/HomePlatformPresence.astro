@@ -1,10 +1,14 @@
 ---
 import { Icon } from "astro-icon/components";
+interface Props {
+	platform: "waken" | "steam";
+}
+const { platform } = Astro.props;
 ---
 
-<guava-waken-status>
+<guava-platform-presence data-endpoint={`/api/${platform}-status`}>
 	<p role="status" data-state="pending">等待查询</p>
-	<div data-activity hidden>
+	{platform === "waken" && <div data-activity hidden>
 		<span class="activity-icon" aria-hidden="true">
 			<Icon name="material-symbols:apps-rounded" />
 			<img alt="" width="28" height="28" referrerpolicy="no-referrer" hidden />
@@ -13,12 +17,12 @@ import { Icon } from "astro-icon/components";
 			<p data-app></p>
 			<p data-activity-detail hidden></p>
 		</div>
-	</div>
+	</div>}
 	<p data-checked hidden>检查于 <time></time></p>
-</guava-waken-status>
+</guava-platform-presence>
 
 <style>
-	guava-waken-status { display: block; margin-block-start: 1rem; }
+	guava-platform-presence { display: block; margin-block-start: 1rem; }
 	[role="status"] { display: flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; font-weight: 600; }
 	[role="status"]::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ed-ink-faint); }
 	[data-state="online"]::before { background: var(--ed-guava-green); }
@@ -39,7 +43,7 @@ import { Icon } from "astro-icon/components";
 	const deviceLabels: Record<string, string> = { desktop: "电脑", mobile: "手机", tablet: "平板" };
 	type Activity = { name?: string; device?: string; startedAt?: string; iconUrl?: string };
 
-	class GuavaWakenStatus extends HTMLElement {
+	class GuavaPlatformPresence extends HTMLElement {
 		private visible = false;
 		private timer?: number;
 		private request?: AbortController;
@@ -102,6 +106,8 @@ import { Icon } from "astro-icon/components";
 		}
 
 		private async refresh() {
+			const endpoint = this.dataset.endpoint;
+			if (!endpoint) return;
 			this.timer = undefined;
 			const request = new AbortController();
 			this.request = request;
@@ -109,7 +115,7 @@ import { Icon } from "astro-icon/components";
 			let state: keyof typeof labels = "unavailable";
 			let activity: Activity | undefined;
 			try {
-				const response = await fetch("/api/waken-status", {
+				const response = await fetch(endpoint, {
 					cache: "no-store",
 					credentials: "omit",
 					signal: request.signal,
@@ -148,7 +154,7 @@ import { Icon } from "astro-icon/components";
 		}
 	}
 
-	if (!customElements.get("guava-waken-status")) {
-		customElements.define("guava-waken-status", GuavaWakenStatus);
+	if (!customElements.get("guava-platform-presence")) {
+		customElements.define("guava-platform-presence", GuavaPlatformPresence);
 	}
 </script>
